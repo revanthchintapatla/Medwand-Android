@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel target="17">
+      <module name="MedWand.ohq-reference-code" target="21" />
+      <module name="MedWand.otoscopecomm" target="17" />
+      <module name="MW.MedWand.ohq-reference-code" target="21" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

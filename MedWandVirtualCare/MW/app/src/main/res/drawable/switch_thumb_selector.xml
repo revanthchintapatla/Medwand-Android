@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/white"/>
+            <size android:width="@dimen/switch_height" android:height="@dimen/switch_height"/>
+            <stroke android:width="@dimen/switch_width" android:color="@color/mw_blue_new"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/white"/>
+            <size android:width="@dimen/switch_height" android:height="@dimen/switch_height"/>
+            <stroke android:width="@dimen/switch_width" android:color="@color/mw_gray_w"/>
+        </shape>
+    </item>
+</selector>

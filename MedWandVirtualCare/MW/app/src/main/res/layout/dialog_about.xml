@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:layout_margin="@dimen/generic_margin">
+
+            <ImageView
+                android:id="@+id/imageAboutMd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_about_md"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <LinearLayout
+                android:id="@+id/layoutProdName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toStartOf="@id/imageAboutMd"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/imageAboutMd">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="@string/product_name"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text=":"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/generic_margin"
+                    android:text="@string/medwand_virtualcare_client"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutProdType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/generic_margin"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toStartOf="@id/imageAboutMd"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutProdName">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="@string/product_type"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text=":"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/generic_margin"
+                    android:text="@string/android_application"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutCompleteVer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/generic_margin"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toStartOf="@id/imageAboutMd"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutProdType">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="@string/complete_version"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text=":"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:id="@+id/textCompleteVer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/generic_margin"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size"
+                    tools:text="0.0.0.0" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutPublishedVer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/generic_margin"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toStartOf="@id/imageAboutMd"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutCompleteVer">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="@string/published_version"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text=":"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:id="@+id/textPublishedVer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/generic_margin"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size"
+                    tools:text="0" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutManufacturer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/generic_margin"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toStartOf="@id/imageAboutMd"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutPublishedVer">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center_vertical"
+                    android:src="@drawable/ic_about_manufacturer" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/generic_margin"
+                    android:text="MedWand Solutions, Inc."
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutAddressLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/generic_margin"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toStartOf="@id/imageAboutMd"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutManufacturer">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="@string/manufacturers_address"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text=":"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutAddressContent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toStartOf="@id/imageAboutMd"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutAddressLabel">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="23162 Arroyo Vista,"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="Rancho Santa Margarita, CA 92688"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="USA"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutUdi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/generic_margin"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toStartOf="@id/imageAboutMd"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutAddressContent">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center_vertical"
+                    android:src="@drawable/ic_about_udi" />
+
+                <TextView
+                    android:id="@+id/textUdi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/generic_margin"
+                    android:textDirection="ltr"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size"
+                    tools:text="(00)00000000000000(00)0000000000" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/imageInfo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_about_info"
+                app:layout_constraintEnd_toStartOf="@id/imageAboutMd"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/layoutInfo"
+                app:layout_constraintBottom_toBottomOf="@id/layoutInfo"/>
+
+            <LinearLayout
+                android:id="@+id/layoutInfo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/generic_margin"
+                android:orientation="vertical"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toEndOf="@id/imageInfo"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutUdi">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical|start"
+                    android:text="@string/refer_to_ifu"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="@string/electronic_instead_paper_form"
+                    android:textColor="@color/BLACK"
+                    android:textSize="@dimen/generic_dialog_text_size" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/buttonCloseDialog"
+                android:layout_height="@dimen/generic_dialog_button_height"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@id/layoutInfo"
+                app:layout_constraintEnd_toEndOf="parent"
+                layout="@layout/layout_close_button" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+</layout>

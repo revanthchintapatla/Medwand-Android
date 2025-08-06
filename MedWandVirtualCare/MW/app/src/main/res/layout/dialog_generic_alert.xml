@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="messageTitle"
+            type="String" />
+
+        <variable
+            name="messageTxt"
+            type="String" />
+
+        <variable
+            name="buttonPositiveTxt"
+            type="String" />
+
+        <variable
+            name="buttonNegativeTxt"
+            type="String" />
+
+        <variable
+            name="buttonNeutralTxt"
+            type="String" />
+
+        <variable
+            name="buttonYellowTxt"
+            type="String"
+            />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="10dp">
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/generic_margin"
+            android:background="@color/white"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/imageMedWandIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/app_icon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
+                android:text="@{ messageTitle }"
+                android:textColor="@color/mw_light_gray_4"
+                android:textSize="@dimen/generic_dialog_title_text_size"
+                app:layout_constraintBottom_toBottomOf="@id/imageMedWandIcon"
+                app:layout_constraintStart_toEndOf="@id/imageMedWandIcon"
+                app:layout_constraintTop_toTopOf="@id/imageMedWandIcon"
+                tools:text="Exit Session" />
+
+            <TextView
+                android:id="@+id/textDialogMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@{messageTxt}"
+                android:textColor="@color/mw_light_gray_3_5"
+                android:textSize="@dimen/generic_text_size"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/imageMedWandIcon"
+                tools:text="@string/are_you_sure_to_exit" />
+
+                <LinearLayout
+                    android:id="@+id/layoutButtons"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="end"
+                    android:orientation="horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/textDialogMessage">
+
+                    <Button
+                        android:id="@+id/buttonNegative"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/generic_dialog_button_height"
+                        android:paddingHorizontal="@dimen/generic_margin"
+                        android:layout_marginEnd="@dimen/generic_margin"
+                        android:layout_marginVertical="4dp"
+                        android:background="@drawable/semi_round_button_red"
+                        android:text="@{buttonNegativeTxt}"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/generic_button_text_size"
+                        tools:text="@string/text_no" />
+
+                    <Button
+                        android:id="@+id/buttonYellow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/generic_dialog_button_height"
+                        android:paddingHorizontal="@dimen/generic_margin"
+                        android:layout_marginEnd="@dimen/generic_margin"
+                        android:layout_marginVertical="4dp"
+                        android:background="@drawable/semi_round_button_yellow"
+                        android:text="@{buttonYellowTxt}"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/generic_button_text_size"
+                        tools:text="@string/text_no" />
+
+                    <Button
+                        android:id="@+id/buttonNeutral"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/generic_dialog_button_height"
+                        android:paddingHorizontal="@dimen/generic_margin"
+                        android:layout_marginEnd="@dimen/generic_margin"
+                        android:layout_marginVertical="4dp"
+                        android:background="@drawable/semi_round_button_blue"
+                        android:text="@{buttonNeutralTxt}"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/generic_button_text_size"
+                        tools:text="@string/text_no" />
+
+                    <Button
+                        android:id="@+id/buttonPositive"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/generic_dialog_button_height"
+                        android:paddingHorizontal="@dimen/generic_margin"
+                        android:layout_marginEnd="@dimen/generic_margin"
+                        android:layout_marginVertical="4dp"
+                        android:background="@drawable/semi_round_button_green"
+                        android:text="@{buttonPositiveTxt}"
+                        android:maxLines="1"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/generic_button_text_size"
+                        tools:text="@string/text_yes" />
+
+                </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</layout>

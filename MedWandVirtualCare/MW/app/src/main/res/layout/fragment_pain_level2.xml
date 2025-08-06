@@ -1,0 +1,1084 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="com.medwand.clientapp.utility.UtilityManager" />
+
+        <import type="java.util.Locale" />
+
+        <import type="com.medwand.clientapp.model.MedWandStatusNaming" />
+
+        <variable
+            name="medWandReading"
+            type="mw.medwandcomm.MedWandReading" />
+
+        <variable
+            name="previousReading"
+            type="mw.medwandcomm.MedWandReading" />
+
+        <variable
+            name="otherVitals"
+            type="com.medwand.clientapp.model.OtherVitals" />
+
+        <variable
+            name="showProgress"
+            type="Boolean" />
+
+        <variable
+            name="isCelsius"
+            type="Boolean" />
+
+        <variable
+            name="timerCount"
+            type="Integer" />
+
+        <variable
+            name="isRemoteExam"
+            type="Boolean" />
+
+        <variable
+            name="currentState"
+            type="String" />
+
+        <variable
+            name="heightTxt"
+            type="String" />
+
+        <variable
+            name="previousHeightTxt"
+            type="String" />
+
+        <variable
+            name="isReading"
+            type="Boolean" />
+
+        <variable
+            name="currentPosition"
+            type="Integer" />
+
+        <variable
+            name="totalImages"
+            type="Integer" />
+
+        <variable
+            name="showPlayVideo"
+            type="Boolean" />
+
+        <variable
+            name="enableSave"
+            type="Boolean" />
+
+        <variable
+            name="isNumericalScale"
+            type="Boolean" />
+
+        <variable
+            name="selectedNumber"
+            type="Integer" />
+
+        <variable
+            name="breathingValue"
+            type="Integer" />
+
+        <variable
+            name="vocalizationValue"
+            type="Integer" />
+
+        <variable
+            name="facialValue"
+            type="Integer" />
+
+        <variable
+            name="bodyValue"
+            type="Integer" />
+
+        <variable
+            name="consolabilityValue"
+            type="Integer" />
+
+        <variable
+            name="previousReadingAvailable"
+            type="Boolean" />
+
+        <variable
+            name="previousIsNumericalScale"
+            type="Boolean" />
+
+        <variable
+            name="previousSelectedNumber"
+            type="Integer" />
+
+        <variable
+            name="previousBreathingValue"
+            type="Integer" />
+
+        <variable
+            name="previousVocalizationValue"
+            type="Integer" />
+
+        <variable
+            name="previousFacialValue"
+            type="Integer" />
+
+        <variable
+            name="previousBodyValue"
+            type="Integer" />
+
+        <variable
+            name="previousConsolabilityValue"
+            type="Integer" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+        tools:context=".MainActivity">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/layoutMainContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    app:layout_constraintBottom_toTopOf="@id/layoutCapture"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/semi_round_background_with_border"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/toolbar_height"
+                            android:background="@color/mw_blue"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:text="@string/painLevel"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/toolbar_title_size" />
+
+                            <ImageView
+                                android:id="@+id/helpButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:padding="5dp"
+                                android:src="@drawable/ic_help_24px"
+                                android:tint="@color/white" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/layoutRightContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/textQuickInstructions"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="30dp"
+                                android:gravity="center"
+                                android:text="@string/glucometer_quick_instructions"
+                                android:textColor="@color/mw_red"
+                                android:textSize="@dimen/manual_entry_font_size"
+                                android:textStyle="bold"
+                                android:visibility="gone" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_margin="2dp"
+                                    android:orientation="horizontal">
+
+                                    <Button
+                                        android:id="@+id/buttonNumericScale"
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="0.5"
+                                        android:background="@{ isNumericalScale ? @drawable/square_button_blue : @drawable/square_button_white_bottom_border}"
+                                        android:text="@string/numeric_scale"
+                                        android:textAllCaps="false"
+                                        android:textColor="@{ isNumericalScale ? @color/white : @color/mw_dark_gray }"
+                                        android:textSize="14sp" />
+
+                                    <Button
+                                        android:id="@+id/buttonPainad"
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="0.5"
+                                        android:background="@{ isNumericalScale ? @drawable/square_button_white_bottom_border : @drawable/square_button_blue}"
+                                        android:text="@string/painad_scale"
+                                        android:textAllCaps="false"
+                                        android:textColor="@{ isNumericalScale ? @color/mw_dark_gray : @color/white }"
+                                        android:textSize="14sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="top"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_marginStart="2dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginEnd="2dp"
+                                        android:orientation="vertical"
+                                        android:visibility="@{ isNumericalScale ? View.VISIBLE : View.GONE }">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginBottom="20dp"
+                                            android:text="@string/rate_pain_level"
+                                            android:textSize="@dimen/generic_text_size" />
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:id="@+id/buttonN0"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 0 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="0"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 0 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+
+                                            <TextView
+                                                android:id="@+id/buttonN1"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 1 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="1"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 1 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+
+                                            <TextView
+                                                android:id="@+id/buttonN2"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 2 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="2"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 2 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+
+                                            <TextView
+                                                android:id="@+id/buttonN3"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 3 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="3"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 3 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+
+                                            <TextView
+                                                android:id="@+id/buttonN4"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 4 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="4"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 4 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+
+                                            <TextView
+                                                android:id="@+id/buttonN5"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 5 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="5"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 5 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+
+                                            <TextView
+                                                android:id="@+id/buttonN6"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 6 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="6"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 6 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+
+                                            <TextView
+                                                android:id="@+id/buttonN7"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 7 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="7"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 7 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+
+                                            <TextView
+                                                android:id="@+id/buttonN8"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 8 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="8"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 8 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+
+                                            <TextView
+                                                android:id="@+id/buttonN9"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 9 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="9"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 9 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+
+                                            <TextView
+                                                android:id="@+id/buttonN10"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="35dp"
+                                                android:gravity="center"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_marginBottom="2dp"
+                                                android:background="@{ selectedNumber == 10 ? @drawable/semi_round_button_blue : @drawable/semi_round_button_white_with_border}"
+                                                android:text="10"
+                                                android:textAllCaps="false"
+                                                android:textColor="@{ selectedNumber == 10 ? @color/white : @color/mw_dark_gray }"
+                                                android:textSize="@dimen/pain_level_num_text_size" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_marginStart="2dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginEnd="2dp"
+                                        android:layout_marginBottom="10dp"
+                                        android:orientation="vertical"
+                                        android:visibility="@{ isNumericalScale ? View.GONE : View.VISIBLE }">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:background="@color/mw_light_gray_2"
+                                            android:orientation="vertical"
+                                            android:paddingStart="1dp"
+                                            android:paddingEnd="1dp"
+                                            android:paddingBottom="1dp">
+
+                                            <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="35dp"
+                                                android:baselineAligned="false"
+                                                android:orientation="horizontal">
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@color/mw_light_gray_4"
+                                                        android:gravity="center"
+                                                        android:text="@string/item"
+                                                        android:textSize="@dimen/pain_ad_phone_text_size"
+                                                        android:textColor="@color/white" />
+
+                                                </LinearLayout>
+
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@color/mw_light_gray_4"
+                                                        android:gravity="center"
+                                                        android:text="0"
+                                                        android:textSize="@dimen/pain_ad_phone_text_size"
+                                                        android:textColor="@color/white" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.26"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@color/mw_light_gray_4"
+                                                        android:gravity="center"
+                                                        android:text="1"
+                                                        android:textSize="@dimen/pain_ad_phone_text_size"
+                                                        android:textColor="@color/white" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.3"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@color/mw_light_gray_4"
+                                                        android:gravity="center"
+                                                        android:text="2"
+                                                        android:textSize="@dimen/pain_ad_phone_text_size"
+                                                        android:textColor="@color/white" />
+
+                                                </LinearLayout>
+
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/dimen_table_height_portrait"
+                                                android:baselineAligned="false"
+                                                android:orientation="horizontal">
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:gravity="center"
+                                                        android:text="@string/breathing"
+                                                        android:textSize="@dimen/pain_level_description_text_size"
+                                                        android:textColor="@color/BLACK"
+                                                        android:textStyle="bold" />
+
+                                                </LinearLayout>
+
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonTBreathing0"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ breathingValue == 0 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/breathing0_txt"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ breathingValue == 0 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.26"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonTBreathing1"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ breathingValue == 1 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/breathing1_txt"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ breathingValue == 1 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.3"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonTBreathing2"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ breathingValue == 2 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/breathing2_txt"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ breathingValue == 2 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/dimen_table_height_portrait"
+                                                android:baselineAligned="false"
+                                                android:orientation="horizontal">
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:gravity="center"
+                                                        android:text="@string/negative_vocalization"
+                                                        android:textSize="@dimen/pain_level_description_text_size"
+                                                        android:textColor="@color/BLACK"
+                                                        android:textStyle="bold" />
+
+                                                </LinearLayout>
+
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonNVocalization0"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ vocalizationValue == 0 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/negative_vocalization_0"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ vocalizationValue == 0 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.26"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonNVocalization1"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ vocalizationValue == 1 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/negative_vocalization_1"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ vocalizationValue == 1 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.3"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonNVocalization2"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ vocalizationValue == 2 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/negative_vocalization_2"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ vocalizationValue == 2 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/dimen_table_height_portrait"
+                                                android:baselineAligned="false"
+                                                android:orientation="horizontal">
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:gravity="center"
+                                                        android:text="@string/facial_expression"
+                                                        android:textSize="@dimen/pain_level_description_text_size"
+                                                        android:textColor="@color/BLACK"
+                                                        android:textStyle="bold" />
+
+                                                </LinearLayout>
+
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonFacial0"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ facialValue == 0 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/facial_txt_0"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ facialValue == 0 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.26"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonFacial1"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ facialValue == 1 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/facial_txt_1"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ facialValue == 1 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.3"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonFacial2"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ facialValue == 2 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/facial_txt_2"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ facialValue == 2 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/dimen_table_height_portrait"
+                                                android:baselineAligned="false"
+                                                android:orientation="horizontal">
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:gravity="center"
+                                                        android:text="@string/body_language"
+                                                        android:textSize="@dimen/pain_level_description_text_size"
+                                                        android:textColor="@color/BLACK"
+                                                        android:textStyle="bold" />
+
+                                                </LinearLayout>
+
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonBodyLanguage0"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ bodyValue == 0 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/body_txt_0"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ bodyValue == 0 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.26"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonBodyLanguage1"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ bodyValue == 1 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/body_txt_1"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ bodyValue == 1 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.3"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonBodyLanguage2"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ bodyValue == 2 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/body_txt_2"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ bodyValue == 2 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="@dimen/dimen_table_height_portrait"
+                                                android:baselineAligned="false"
+                                                android:orientation="horizontal">
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:gravity="center"
+                                                        android:text="@string/consolability"
+                                                        android:textSize="@dimen/pain_level_description_text_size"
+                                                        android:textColor="@color/BLACK"
+                                                        android:textStyle="bold" />
+
+                                                </LinearLayout>
+
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.18"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonConsolability0"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ consolabilityValue == 0 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/consolability_txt_0"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ consolabilityValue == 0 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.26"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonConsolability1"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ consolabilityValue == 1 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/consolability_txt_1"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ consolabilityValue == 1 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_weight="0.3"
+                                                    android:background="@drawable/rectangular_background_with_border"
+                                                    android:gravity="center"
+                                                    android:orientation="vertical">
+
+                                                    <Button
+                                                        android:id="@+id/buttonConsolability2"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="match_parent"
+                                                        android:background="@{ consolabilityValue == 2 ? @drawable/square_button_blue : @drawable/square_button_white}"
+                                                        android:padding="5dp"
+                                                        android:text="@string/consolability_txt_2"
+                                                        android:textAllCaps="false"
+                                                        android:textColor="@{ consolabilityValue == 2 ? @color/white : @color/mw_dark_gray }"
+                                                        android:textSize="@dimen/pain_level_description_text_size" />
+
+                                                </LinearLayout>
+
+                                            </LinearLayout>
+                                        </LinearLayout>
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="10dp"
+                                            android:text="@{ @string/total + ( breathingValue + vocalizationValue + facialValue + bodyValue + consolabilityValue)}"
+                                            android:textSize="@dimen/generic_text_size"
+                                            android:textStyle="bold"
+                                            tools:text="Total: 5" />
+
+
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </ScrollView>
+
+                <LinearLayout
+                    android:id="@+id/layoutCapture"
+                    android:layout_width="match_parent"
+                    android:layout_height="31dp"
+                    android:orientation="vertical"
+                    android:visibility="@{ previousReadingAvailable == false ? View.GONE : View.VISIBLE }"
+                    app:layout_constraintBottom_toTopOf="@id/buttonStart"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/mw_gray_w"
+                        android:orientation="vertical" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:minHeight="@dimen/generic_info_bar_min_height"
+                        android:text="@{ previousReadingAvailable == false ? @string/no_captured : @string/captured + (previousIsNumericalScale ? (` - ` + previousSelectedNumber) :  ( ` - B: `+ previousBreathingValue + `, V: ` + previousVocalizationValue + `, F: ` + previousFacialValue + `, L: ` + previousBodyValue + `, C: ` + previousConsolabilityValue ) )  }"
+                        android:textColor="@color/mw_green_w"
+                        android:textSize="@dimen/capture_text_size"
+                        android:textStyle="bold"
+                        tools:text="@string/captured" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/buttonStart"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/capture_button_height"
+                    android:background="@drawable/square_button_green"
+                    android:checked="true"
+                    android:enabled="@{ enableSave }"
+                    android:text="@string/save"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textOff="@string/stop_capture"
+                    android:textOn="@string/start_capture"
+                    android:textSize="@dimen/generic_button_text_size"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+
+        <ProgressBar
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:visibility="@{showProgress ? View.VISIBLE : View.GONE }"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

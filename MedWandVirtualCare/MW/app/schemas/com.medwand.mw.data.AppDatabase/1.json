@@ -1,0 +1,150 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "fa6d092804da0cc26ecb329c449f9b03",
+    "entities": [
+      {
+        "tableName": "MedWandDevice",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`deviceId` INTEGER NOT NULL, `device_name` INTEGER NOT NULL, PRIMARY KEY(`deviceId`))",
+        "fields": [
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceName",
+            "columnName": "device_name",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "deviceId"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "patient_record",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`dateStarted` INTEGER, `dateEnded` INTEGER, `stethoscopeRecords` TEXT, `cameraPhotos` TEXT, `irCameraPhotos` TEXT, `ecgDataList` TEXT, `Count` TEXT, `EcgData` TEXT, `PulseRate` TEXT, `Index` TEXT, `MessageType` TEXT, `Spo2` TEXT, `Status` TEXT, `TempAmbient` TEXT, `TempObject` TEXT, `TimeStamp` INTEGER, PRIMARY KEY(`dateStarted`))",
+        "fields": [
+          {
+            "fieldPath": "dateStarted",
+            "columnName": "dateStarted",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "dateEnded",
+            "columnName": "dateEnded",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "stethoscopeRecords",
+            "columnName": "stethoscopeRecords",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "cameraPhotos",
+            "columnName": "cameraPhotos",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "irCameraPhotos",
+            "columnName": "irCameraPhotos",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "ecgData",
+            "columnName": "ecgDataList",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medWandReading.Count",
+            "columnName": "Count",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medWandReading.EcgData",
+            "columnName": "EcgData",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medWandReading.PulseRate",
+            "columnName": "PulseRate",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medWandReading.Index",
+            "columnName": "Index",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medWandReading.MessageType",
+            "columnName": "MessageType",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medWandReading.Spo2",
+            "columnName": "Spo2",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medWandReading.Status",
+            "columnName": "Status",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medWandReading.TempAmbient",
+            "columnName": "TempAmbient",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medWandReading.TempObject",
+            "columnName": "TempObject",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medWandReading.TimeStamp",
+            "columnName": "TimeStamp",
+            "affinity": "INTEGER",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "dateStarted"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fa6d092804da0cc26ecb329c449f9b03')"
+    ]
+  }
+}

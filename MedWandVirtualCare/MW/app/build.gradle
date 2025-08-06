@@ -1,0 +1,207 @@
+apply plugin: 'com.android.application'
+apply plugin: "androidx.navigation.safeargs"
+apply plugin: 'org.jetbrains.kotlin.android'
+//apply plugin: 'com.guardsquare.proguard'
+
+android {
+    //compileSdkVersion 35
+    //buildToolsVersion "29.0.3"
+
+    defaultConfig {
+        minSdkVersion 30
+        targetSdkVersion 35
+        compileSdk 35
+        versionCode 2130322
+        versionName "2.1.3.322"
+        multiDexEnabled true
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+
+//        ndk {
+//           abiFilters "armeabi-v7a", "arm64-v8a", "x86"
+//        }
+    }
+
+    buildFeatures {
+        dataBinding true
+
+        // for view binding:
+        // viewBinding true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFile getDefaultProguardFile('proguard-android-optimize.txt')
+            proguardFile 'proguard-project.txt'
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+            //proguardFile getDefaultProguardFile('proguard-android-optimize.txt')
+            //proguardFile 'proguard-project.txt'
+            //debuggable false
+        }
+        applicationVariants.all { variant ->
+            variant.outputs.all { output ->
+                def flavorName = variant.flavorName
+                if (flavorName == 'remoteexam'){
+                    outputFileName = "MedWandVirtualCare-v${versionName}.apk"
+                }
+            }
+        }
+
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+//    dataBinding {
+//        enabled = true
+//    }
+
+    flavorDimensions "type"
+
+    productFlavors {
+        production {
+            applicationId "com.medwand.clientapp"
+            dimension "type"
+            resValue "string", "app_name", "MedWand ClientApp"
+            buildConfigField "String", "BASE_URL", '"https://medwand.com/production/"'
+        }
+
+        sdktest {
+            applicationId "com.medwand.clientapp.sdktest"
+            dimension "type"
+            resValue "string", "app_name", "MedWand SdkTest"
+            buildConfigField "String", "BASE_URL", '"https://medwand.com/development/"'
+        }
+
+        remoteexam {
+            applicationId "com.medwand.clientapp"
+            dimension "type"
+            resValue "string", "app_name", "MedWand VirtualCare"
+            buildConfigField "String", "BASE_URL", '"https://medwand.com/remote/"'
+        }
+
+        demo {
+            applicationId "com.medwand.clientapp.demo"
+            dimension "type"
+            resValue "string", "app_name", "MedWand Demo"
+            buildConfigField "String", "BASE_URL", '"https://medwand.com/demo/"'
+        }
+    }
+
+    packagingOptions {
+        exclude 'lib/linux_armv7/*'
+        exclude 'lib/linux_armv8/*'
+        exclude 'lib/linux_arm64/*'
+        exclude 'lib/linux_x64/*'
+        exclude 'lib/linux_x86/*'
+        exclude '**/libaudioprocessingfm.so'
+        exclude '**/libopenh264fm.so'
+        exclude '**/libopusfm.so'
+        exclude '**/libvpxfm.so'
+        exclude '**/libyuvfm.so'
+    }
+    sourceSets {
+        main {
+            jniLibs {
+                srcDirs = [
+                        'src/main/jniLibs'
+                ]
+            }
+        }
+    }
+    lintOptions {
+        abortOnError false
+    }
+    namespace 'com.medwand.clientapp'
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+//proguard {
+//    configurations {
+//        release {
+//            defaultConfiguration 'proguard-android-optimize.txt'
+//            configuration 'proguard-project.txt'
+//        }
+//        debug {
+//            defaultConfiguration 'proguard-android-optimize.txt'
+//            configuration 'proguard-project.txt'
+//        }
+//    }
+//}
+
+//configurations {
+//    compile.exclude group: 'androidx.annotation', module: 'annotation'
+//}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    implementation 'androidx.appcompat:appcompat:1.1.0'
+    implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
+
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    //Retrofit dependencies
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation("com.squareup.okhttp3:logging-interceptor:4.3.1")
+
+    //Dagger dependencies
+    implementation 'com.google.dagger:dagger:2.28.3'
+    implementation 'androidx.core:core-ktx:1.16.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
+    //implementation project(path: ':otoscopecomm')
+    annotationProcessor 'com.google.dagger:dagger-compiler:2.27'
+
+    //JetPack Dependencies
+    implementation "androidx.lifecycle:lifecycle-viewmodel:2.9.2"
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.9.2'
+    implementation "androidx.navigation:navigation-fragment:2.9.2"
+    implementation "androidx.navigation:navigation-ui:2.9.2"
+
+    implementation 'org.jetbrains:annotations:15.0'
+
+    //used to load camera images
+    implementation 'com.github.bumptech.glide:glide:4.12.0'
+    implementation files("libs/mwcomm-release-v2.1.0.13.aar")
+
+
+    // Use FFmpeg Android Java http://writingminds.github.io/ffmpeg-android-java/
+    //implementation files("libs/ffmpegandroid-0.3.55.aar")
+    //implementation 'com.arthenica:ffmpeg-kit-full:6.0-2'
+    implementation(files("libs/ffmpeg-kit-full-gpl-6.0-2.aar"))
+    implementation("com.arthenica:smart-exception-java:0.2.1")
+
+    //pdf viewer: https://github.com/barteksc/AndroidPdfViewerV2
+    //implementation 'com.github.barteksc:android-pdf-viewer:2.8.2'
+    implementation files("libs/android-pdf-viewer-2.8.2.aar")
+    implementation 'com.github.barteksc:pdfium-android:1.7.1'
+
+    //Viewpage2
+    implementation "androidx.viewpager2:viewpager2:1.0.0"
+
+    // For Camera Library
+    implementation 'net.java.dev.jna:jna:5.14.0@aar'
+    implementation project(':libausbc')
+    implementation project(':libuvc')
+
+    // In-App Updates
+    implementation 'com.google.android.play:app-update:2.1.0'
+
+//    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.12'
+
+}

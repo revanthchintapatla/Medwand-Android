@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingDefaultResource">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="cameraPermissionGranted"
+            type="Boolean" />
+
+        <variable
+            name="microphonePermissionGranted"
+            type="Boolean" />
+
+        <variable
+            name="phonePermissionGranted"
+            type="Boolean" />
+
+        <variable
+            name="storagePermissionGranted"
+            type="Boolean" />
+
+        <variable
+            name="locationPermissionGranted"
+            type="Boolean" />
+
+        <variable
+            name="bluetoothPermissionGranted"
+            type="Boolean" />
+
+        <variable
+            name="otoscopePermissionGranted"
+            type="Boolean" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/mw_blue_new"
+        tools:context=".MainActivity">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="30dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:layout_width="600dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="40dp"
+                android:gravity="center"
+                android:text="@string/permission_description"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/generic_text_size"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="@{ cameraPermissionGranted ? View.GONE : View.VISIBLE}">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:src="@drawable/ic_video_account_1_"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="500dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:text="@string/camera_permission_explanation"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/generic_text_size" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="@{ microphonePermissionGranted ? View.GONE : View.VISIBLE}">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:src="@drawable/ic_mic_none_black_24dp"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="500dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:text="@string/microphone_permission_explanation"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/generic_text_size" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="@{ phonePermissionGranted ? View.GONE : View.VISIBLE}">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:src="@drawable/ic_phone"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="500dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:text="@string/phone_permission_explanation"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/generic_text_size" />
+            </LinearLayout>
+
+<!--            <LinearLayout-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:gravity="center_vertical"-->
+<!--                android:orientation="horizontal"-->
+<!--                android:visibility="@{ storagePermissionGranted ? View.GONE : View.VISIBLE}">-->
+
+<!--                <ImageView-->
+<!--                    android:layout_width="25dp"-->
+<!--                    android:layout_height="25dp"-->
+<!--                    android:src="@drawable/ic_folder"-->
+<!--                    android:tint="@color/white" />-->
+
+<!--                <TextView-->
+<!--                    android:layout_width="500dp"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginStart="20dp"-->
+<!--                    android:text="@string/storage_permission_explanation"-->
+<!--                    android:textColor="@color/white"-->
+<!--                    android:textSize="@dimen/generic_text_size" />-->
+<!--            </LinearLayout>-->
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="@{ locationPermissionGranted ? View.GONE : View.VISIBLE}">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:src="@drawable/ic_map_marker"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="500dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:text="@string/location_permission_explanation"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/generic_text_size" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="@{ bluetoothPermissionGranted ? View.GONE : View.VISIBLE}">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:src="@drawable/ic_bluetooth"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="500dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:text="@string/enable_bluetooth_permission"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/generic_text_size" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="@{ otoscopePermissionGranted ? View.GONE : View.VISIBLE}">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:src="@drawable/ic_photo_camera_24px"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="500dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:text="@string/otoscope_permission_explanation"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/generic_text_size" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+        <Button
+            android:id="@+id/buttonExit"
+            android:layout_width="200dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="40dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/square_button_blue"
+            android:gravity="center"
+            android:text="@string/exit"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/generic_button_text_size"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <Button
+            android:id="@+id/buttonContinue"
+            android:layout_width="200dp"
+            android:layout_height="@dimen/capture_button_height"
+            android:layout_marginEnd="40dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/square_button_white"
+            android:gravity="center"
+            android:text="@string/continue_next_screen"
+            android:textAllCaps="false"
+            android:textColor="@color/mw_blue_new"
+            android:textSize="@dimen/generic_button_text_size"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

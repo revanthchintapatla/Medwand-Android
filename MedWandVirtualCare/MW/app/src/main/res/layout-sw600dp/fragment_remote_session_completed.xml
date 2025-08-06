@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <import type="android.view.View"/>
+        <import type="com.medwand.clientapp.utility.UtilityManager"/>
+        <import type="java.util.Locale"/>
+        <import type="com.medwand.clientapp.model.ExamType"/>
+        <variable
+            name="showProgress"
+            type="Boolean" />
+        <variable
+            name="examCheckIn"
+            type="com.medwand.clientapp.model.response.ExamRoomCheckInResponse" />
+        <variable
+            name="examWillStartInMinutes"
+            type="Integer" />
+        <variable
+            name="progressMessage"
+            type="String" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+        tools:context=".MainActivity">
+
+        <LinearLayout
+            android:visibility="@{showProgress ? View.GONE : View.VISIBLE }"
+            android:layout_width="500dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:paddingBottom="100dp"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/imageViewLogo"
+                android:layout_width="195dp"
+                android:layout_height="65dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="20dp"
+                android:src="@drawable/med_wand_logo_2"/>
+
+            <TextView
+                android:layout_marginTop="30dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/generic_text_size"
+                android:layout_gravity="center"
+                tools:text="Thank you PatientName"
+                android:text="@{ @string/thankyou + ` ` + (UtilityManager.examType == ExamType.ON_SITE || UtilityManager.examType == ExamType.PCC_EXAM ? (examCheckIn.doctorName == null ? `` : examCheckIn.doctorName) : (examCheckIn.patientName == null) ? `` : examCheckIn.patientName) }"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textSize="@dimen/generic_text_size"
+                tools:text="Your appointment with DoctorName is complete."
+                android:text="@string/your_appoitment_is_complete"/>
+
+            <Button
+                android:id="@+id/buttonExit"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/capture_button_height"
+                android:text="@string/exit"
+                android:layout_marginTop="60dp"
+                android:textSize="@dimen/generic_text_size"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:background="@drawable/square_button_blue"
+                />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:visibility="@{showProgress ? View.VISIBLE : View.GONE }"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@color/mw_blue_new"
+            android:gravity="center">
+            <RelativeLayout
+                android:visibility="visible"
+                android:id="@+id/layoutProgress"
+                android:layout_gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <com.medwand.clientapp.ui.custom.MWProgress
+                    android:id="@+id/mwProgress"
+                    android:layout_width="160dp"
+                    android:layout_height="160dp"/>
+                <ImageView
+                    android:visibility="gone"
+                    android:id="@+id/imageViewDoneCheckMark"
+                    android:layout_width="90dp"
+                    android:layout_height="90dp"
+                    android:src="@drawable/ic_checkmark"
+                    android:layout_centerInParent="true"
+                    android:tint="@android:color/white"/>
+                <LinearLayout
+                    android:visibility="visible"
+                    android:id="@+id/layoutDots"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:layout_centerInParent="true"
+                    android:gravity="bottom">
+                    <ImageView
+                        android:id="@+id/imageViewDot1"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:src="@drawable/mw_circle_white"
+                        android:layout_marginBottom="10dp"/>
+                    <ImageView
+                        android:id="@+id/imageViewDot2"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:src="@drawable/mw_circle_white"
+                        android:layout_marginBottom="10dp"/>
+                    <ImageView
+                        android:id="@+id/imageViewDot3"
+                        android:layout_marginStart="5dp"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:src="@drawable/mw_circle_white"
+                        android:layout_marginBottom="10dp"/>
+                </LinearLayout>
+            </RelativeLayout>
+            <TextView
+                android:layout_marginTop="20dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/generic_text_size"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:text="@{progressMessage}"/>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

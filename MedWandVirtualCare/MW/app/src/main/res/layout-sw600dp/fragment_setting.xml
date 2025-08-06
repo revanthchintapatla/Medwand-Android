@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <import type="android.view.View"/>
+        <import type="com.medwand.clientapp.utility.UtilityManager"/>
+        <import type="java.util.Locale"/>
+        <variable
+            name="showProgress"
+            type="Boolean" />
+        <variable
+            name="appVersion"
+            type="String" />
+        <variable
+            name="mwSettings"
+            type="com.medwand.clientapp.model.MWSettings" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/mw_background"
+        tools:context=".MainActivity"
+        android:focusable="true"
+        android:gravity="center"
+        android:focusableInTouchMode="true">
+
+        <ImageView
+            android:id="@+id/imageViewLogo"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_gravity="center"
+            android:layout_marginBottom="20dp"
+            android:layout_marginTop="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:src="@drawable/ic_medwand_logo"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardCornerRadius="0dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                app:cardElevation="0dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:background="@drawable/semi_round_background_with_border">
+
+                    <LinearLayout
+                        android:visibility="gone"
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:orientation="vertical"
+                        android:background="@color/mw_blue">
+                        <TextView
+                            android:layout_marginStart="10dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings"
+                            android:textColor="@android:color/white"
+                            android:textSize="@dimen/settings_bottom_xl_text_size"/>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/layoutContainerSettings"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@android:color/white">
+
+
+                        <Button
+                            android:id="@+id/buttonHelpSystem"
+                            android:layout_width="400dp"
+                            android:layout_height="35dp"
+                            android:text="@string/help_system"
+                            android:textAllCaps="false"
+                            android:textSize="@dimen/generic_button_text_size"
+                            android:textColor="@color/white"
+                            android:background="@drawable/square_button_blue"/>
+                        <Button
+                            android:layout_marginTop="10dp"
+                            android:id="@+id/buttonAudioVideo"
+                            android:layout_width="400dp"
+                            android:layout_height="35dp"
+                            android:textSize="@dimen/generic_button_text_size"
+                            android:text="@string/audio_video"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:background="@drawable/square_button_blue"/>
+                        <Button
+                            android:layout_marginTop="10dp"
+                            android:id="@+id/buttonTaskBar"
+                            android:layout_width="400dp"
+                            android:layout_height="35dp"
+                            android:textSize="@dimen/generic_button_text_size"
+                            android:text="@string/taskbar"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:background="@drawable/square_button_blue"/>
+
+                        <Button
+                            android:layout_marginTop="10dp"
+                            android:id="@+id/buttonUnitScale"
+                            android:layout_width="400dp"
+                            android:layout_height="35dp"
+                            android:text="@string/unit_scale"
+                            android:textAllCaps="false"
+                            android:textSize="@dimen/generic_button_text_size"
+                            android:textColor="@color/white"
+                            android:background="@drawable/square_button_blue"/>
+
+                        <Button
+                            android:layout_marginTop="10dp"
+                            android:id="@+id/buttonCancel"
+                            android:layout_width="400dp"
+                            android:layout_height="35dp"
+                            android:text="@string/close_txt"
+                            android:textAllCaps="false"
+                            android:textSize="@dimen/generic_button_text_size"
+                            android:textColor="@color/white"
+                            android:background="@drawable/square_button_red"/>
+                    </LinearLayout>
+
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="20dp"
+                android:orientation="horizontal">
+                <Button
+                    android:visibility="gone"
+                    android:id="@+id/buttonSave"
+                    android:layout_marginStart="5dp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="60dp"
+                    android:text="@string/save"
+                    android:textSize="@dimen/settings_bottom_large_text_size"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/semi_round_button_green"
+                    />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/medwand_virtualcare_application"
+                android:textAlignment="textEnd"
+                android:textColor="@color/mw_dark_gray"
+                android:textSize="@dimen/settings_bottom_info_text_size" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{ appVersion }"
+                android:textAlignment="textEnd"
+                android:textColor="@color/mw_dark_gray"
+                android:textSize="@dimen/settings_bottom_info_text_size"
+                tools:text="Client App v8.3.2.1" />
+        </LinearLayout>
+
+    </LinearLayout>
+</layout>

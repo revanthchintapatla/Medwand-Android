@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="buttonWeightScaleManual" type="id"></item>
+    <item name="buttonWeightScaleFora550" type="id"></item>
+    <item name="buttonBloodPressureManual" type="id" />
+    <item name="buttonBloodPressureForaP20b" type="id" />
+    <item name="buttonBloodPressureOmronBP7000" type="id"/>
+    <item name="buttonGlucometerManual" type="id" />
+    <item name="buttonGlucometerForaV10" type="id" />
+    <item name="buttonGlucometerAccuChekGuide" type="id" />
+    <item name="buttonGlucometerAccuChekInstant" type="id" />
+    <item name="buttonSpirometerManual" type="id" />
+    <item name="buttonSpirometerBle" type="id" />
+    <item name="buttonSpo2Manual" type="id" />
+</resources>

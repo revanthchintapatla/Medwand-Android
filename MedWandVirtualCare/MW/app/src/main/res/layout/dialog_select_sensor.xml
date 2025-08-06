@@ -1,0 +1,1095 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="com.medwand.clientapp.model.response.ExamRoomPatientEntryResponse" />
+
+        <variable
+            name="messageTitle"
+            type="String"
+            android:value="@string/audio_settings" />
+
+        <variable
+            name="messageTxt"
+            type="String" />
+
+        <variable
+            name="examRoomPatientEntryResponse"
+            type="com.medwand.clientapp.model.response.ExamRoomPatientEntryResponse" />
+
+        <variable
+            name="buttonPositiveTxt"
+            type="String" />
+
+        <variable
+            name="buttonNegativeTxt"
+            type="String" />
+
+        <variable
+            name="mwSettings"
+            type="com.medwand.clientapp.model.MWSettings" />
+
+        <variable
+            name="selectedButton"
+            type="Integer" />
+
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/generic_margin"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="10dp">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/generic_margin"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/select_sensor"
+                    android:textSize="@dimen/fav_sensors_title_text_size"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="40dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="20dp"
+                            android:text="@string/medwand_sensors"
+                            android:textSize="@dimen/generic_text_size"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonTemperature"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 1 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:id="@+id/imageView"
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/ic_temperature"
+                                            android:tint="@{ examRoomPatientEntryResponse.thermometerEnabled == false ? @color/button_disabled : (selectedButton == 1 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:id="@+id/textViewTitle"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="3dp"
+                                            android:text="@string/temperature_title"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonSpo2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 2 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/ic_spo2"
+                                            android:tint="@{ examRoomPatientEntryResponse.pulseOximeterEnabled == false ? @color/button_disabled : (selectedButton == 2 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/spo2_title"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonStethoscope"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 3 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/ic_stethoscope"
+                                            android:tint="@{ examRoomPatientEntryResponse.stethoscopeEnabled == false ? @color/button_disabled : (selectedButton == 3 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/stethoscope_title"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="20dp"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonCamera"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 4 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/ic_camera_normal"
+                                            android:tint="@{ examRoomPatientEntryResponse.otoscopeEnabled == false ? @color/button_disabled : (selectedButton == 4 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/camera"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="65dp"
+                                android:orientation="vertical"
+                                android:layout_marginEnd="43dp"
+                                android:visibility="invisible"/>
+
+                            <View
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="65dp"
+                                android:orientation="vertical"
+                                android:visibility="invisible"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="20dp"
+                            android:text="@string/other_sensors"
+                            android:textSize="@dimen/generic_text_size"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonBloodPressure"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 8 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/ic_blood_pressure"
+                                            android:tint="@{ examRoomPatientEntryResponse.bloodPressureEnabled == false ? @color/button_disabled : (selectedButton == 8 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/blood_pressure"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonWeightScale"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 9 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/ic_scale"
+                                            android:tint="@{ examRoomPatientEntryResponse.weightScaleEnabled == false ? @color/button_disabled : (selectedButton == 9 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/weight_scale"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonGlucometer"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 10 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/ic_glucometer"
+                                            android:tint="@{ examRoomPatientEntryResponse.glucometerEnabled == false ? @color/button_disabled : (selectedButton == 10 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/glucometer"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="20dp"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonSpirometer"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 11 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/ic_breath_svgrepo_com"
+                                            android:tint="@{ examRoomPatientEntryResponse.spirometerEnabled == false ? @color/button_disabled : (selectedButton == 11 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/spirometer"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonRespiratory"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 12 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="fitCenter"
+                                            android:src="@drawable/ic_respiratory"
+                                            android:tint="@{ examRoomPatientEntryResponse.respiratoryEnabled == false ? @color/button_disabled : (selectedButton == 12 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/respiratory"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonHeight"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 13 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="fitCenter"
+                                            android:src="@drawable/ic_ruler"
+                                            android:tint="@{ examRoomPatientEntryResponse.heightScaleEnabled == false ? @color/button_disabled : (selectedButton == 13 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/height"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="20dp"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonPainLevel"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 14 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="fitCenter"
+                                            android:src="@drawable/ic_painlevel"
+                                            android:tint="@{ examRoomPatientEntryResponse.painLevelEnabled == false ? @color/button_disabled : (selectedButton == 14 ? @color/mw_green_w : @color/mw_light_gray_5 )}" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/painLevel"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonQtMedical"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 15 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:alpha="@{ examRoomPatientEntryResponse.qtMedicalEcgEnabled == false ? 0.3f : (selectedButton == 15 ? 1.0f : 0.7f )}"
+                                            android:scaleType="fitCenter"
+                                            android:src="@drawable/ic_qt_medical_logo" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/qt_medical"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                    android:layout_width="@dimen/sensor_width"
+                                    android:layout_height="wrap_content"
+                                    android:clipChildren="false"
+                                    android:clipToPadding="false"
+                                    android:orientation="vertical">
+
+                                <androidx.cardview.widget.CardView
+                                        android:id="@+id/buttonWaistSize"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="65dp"
+                                        app:cardBackgroundColor="@{selectedButton == 16 ? @color/mw_light_gray_w : @color/white}"
+                                        app:cardCornerRadius="10dp"
+                                        app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:orientation="vertical">
+
+                                        <ImageView
+                                                android:layout_width="@dimen/toolbar_icon_height"
+                                                android:layout_height="@dimen/toolbar_icon_height"
+                                                android:layout_gravity="center"
+                                                android:layout_marginTop="10dp"
+                                                android:scaleType="fitCenter"
+                                                android:src="@drawable/waist_size_icon"
+                                                android:tint="@{ examRoomPatientEntryResponse.waistSizeEnabled == false ? @color/button_disabled : (selectedButton == 16 ? @color/mw_green_w : @color/mw_light_gray_5 )}"/>
+
+                                        <TextView
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="5dp"
+                                                android:text="@string/waist_size"
+                                                android:textAlignment="center"
+                                                android:textAllCaps="false"
+                                                android:textSize="@dimen/fav_sensors_label_text_size"
+                                                app:layout_constraintEnd_toEndOf="parent"
+                                                app:layout_constraintStart_toStartOf="parent"
+                                                app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                    </LinearLayout>
+
+                                </androidx.cardview.widget.CardView>
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="20dp"
+                            android:orientation="horizontal">
+                        <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                            <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonGlucoseToleranceTest"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 17 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                    <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="fitCenter"
+                                            android:src="@drawable/glucose_tolerance_test_icon"
+                                            android:tint="@{ examRoomPatientEntryResponse.glucoseToleranceTestEnabled == false ? @color/button_disabled : (selectedButton == 17 ? @color/mw_green_w : @color/mw_light_gray_5 )}"/>
+
+                                    <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/glucose_tolerance_test"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                </LinearLayout>
+
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+                        <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="43dp"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                            <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonCholesterol"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 18 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                    <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="fitCenter"
+                                            android:src="@drawable/cholesterol_icon"
+                                            android:tint="@{ examRoomPatientEntryResponse.cholesterolEnabled == false ? @color/button_disabled : (selectedButton == 18 ? @color/mw_green_w : @color/mw_light_gray_5 )}"/>
+
+                                    <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/cholesterol"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                </LinearLayout>
+
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+                        <LinearLayout
+                                android:layout_width="@dimen/sensor_width"
+                                android:layout_height="wrap_content"
+                                android:clipChildren="false"
+                                android:clipToPadding="false"
+                                android:orientation="vertical">
+
+                            <androidx.cardview.widget.CardView
+                                    android:id="@+id/buttonLabNotes"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="65dp"
+                                    app:cardBackgroundColor="@{selectedButton == 19 ? @color/mw_light_gray_w : @color/white}"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+
+                                <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical">
+
+                                    <ImageView
+                                            android:layout_width="@dimen/toolbar_icon_height"
+                                            android:layout_height="@dimen/toolbar_icon_height"
+                                            android:layout_gravity="center"
+                                            android:layout_marginTop="10dp"
+                                            android:scaleType="fitCenter"
+                                            android:src="@drawable/lab_notes_icon"
+                                            android:tint="@{ examRoomPatientEntryResponse.labNotesEnabled == false ? @color/button_disabled : (selectedButton == 19 ? @color/mw_green_w : @color/mw_light_gray_5 )}"/>
+
+                                    <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:text="@string/lab_notes"
+                                            android:textAlignment="center"
+                                            android:textAllCaps="false"
+                                            android:textSize="@dimen/fav_sensors_label_text_size"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                </LinearLayout>
+
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="30dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="@dimen/sensor_width"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="43dp"
+                            android:clipChildren="false"
+                            android:clipToPadding="false"
+                            android:orientation="vertical">
+
+                            <androidx.cardview.widget.CardView
+                                android:id="@+id/buttonHome"
+                                android:layout_width="match_parent"
+                                android:layout_height="65dp"
+                                app:cardCornerRadius="10dp"
+                                app:cardElevation="0dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:orientation="vertical">
+
+                                    <ImageView
+                                        android:layout_width="@dimen/toolbar_icon_height"
+                                        android:layout_height="@dimen/toolbar_icon_height"
+                                        android:layout_gravity="center"
+                                        android:layout_marginTop="10dp"
+                                        android:scaleType="fitCenter"
+                                        android:src="@drawable/ic_home_on"
+                                        android:tint="@color/mw_blue_new" />
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="5dp"
+                                        android:text="@string/home"
+                                        android:textAlignment="center"
+                                        android:textAllCaps="false"
+                                        android:textSize="@dimen/fav_sensors_label_text_size"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                </LinearLayout>
+
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="@dimen/sensor_width"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="43dp"
+                            android:clipChildren="false"
+                            android:clipToPadding="false"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+                            <androidx.cardview.widget.CardView
+                                android:id="@+id/buttonSummary"
+                                android:layout_width="match_parent"
+                                android:layout_height="65dp"
+                                app:cardCornerRadius="10dp"
+                                app:cardElevation="0dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:orientation="vertical">
+
+                                    <ImageView
+                                        android:layout_width="@dimen/toolbar_icon_height"
+                                        android:layout_height="@dimen/toolbar_icon_height"
+                                        android:layout_gravity="center"
+                                        android:layout_marginTop="10dp"
+                                        android:scaleType="fitCenter"
+                                        android:src="@drawable/ic_notes_medical_solid"
+                                        android:tint="@color/mw_blue_new" />
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="5dp"
+                                        android:text="@string/summary"
+                                        android:textAlignment="center"
+                                        android:textAllCaps="false"
+                                        android:textSize="@dimen/fav_sensors_label_text_size"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                </LinearLayout>
+
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="@dimen/sensor_width"
+                            android:layout_height="wrap_content"
+                            android:clipChildren="false"
+                            android:clipToPadding="false"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+                            <androidx.cardview.widget.CardView
+                                android:id="@+id/buttonInvite"
+                                android:layout_width="match_parent"
+                                android:layout_height="65dp"
+                                app:cardCornerRadius="10dp"
+                                app:cardElevation="0dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:orientation="vertical">
+
+                                    <ImageView
+                                        android:layout_width="@dimen/toolbar_icon_height"
+                                        android:layout_height="@dimen/toolbar_icon_height"
+                                        android:layout_gravity="center"
+                                        android:layout_marginTop="10dp"
+                                        android:scaleType="fitCenter"
+                                        android:src="@drawable/ic_invite"
+                                        android:tint="@color/mw_blue_new" />
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="5dp"
+                                        android:text="@string/invite"
+                                        android:textAlignment="center"
+                                        android:textAllCaps="false"
+                                        android:textSize="@dimen/fav_sensors_label_text_size"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                                </LinearLayout>
+
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.appcompat.widget.LinearLayoutCompat>
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/buttonAbout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_marginEnd="@dimen/generic_margin"
+                        android:layout_gravity="center_horizontal"
+                        android:textAllCaps="false"
+                        android:text="@string/about"
+                        android:textSize="@dimen/generic_button_text_size"
+                        android:textColor="@color/white"
+                        android:background="@drawable/semi_round_button_blue"/>
+                    <include
+                        android:id="@+id/buttonCloseDialog"
+                        android:layout_height="@dimen/generic_dialog_button_height"
+                        android:layout_width="wrap_content"
+                        layout="@layout/layout_close_button" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+    </androidx.cardview.widget.CardView>
+</layout>

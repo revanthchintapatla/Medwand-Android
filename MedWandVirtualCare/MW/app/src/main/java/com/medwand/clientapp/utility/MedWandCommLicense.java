@@ -1,0 +1,18 @@
+package com.medwand.clientapp.utility;
+
+public class MedWandCommLicense
+{
+	public String Company = "MedWand, Inc";
+	public String StartDate = "5/1/2020";
+	public String EndDate = "12/1/9999";
+	public int Users = 9999;
+	public String PrimaryKey = "/bOMhWVO/EaxvIs468teixlqilcNsHuQsCwWd1TPgGLHnTPv7WqJej//1HimexC2ftWAYi946x5iQYpbsfxXNWTAYd8Pxaeb15S1M9nQPVyjGNF6cRD/o8M6MZU0yxe9avsoE6rnLavyVuYQrSFlafyFWTUQoDCAhlPE0MO5j09hB9VwwoEPfSAz6a8LJjgfREBFTtT/d8UFeBuSfXCeq5EYP0iZJEQHHAuencBtx9WswoHtM8+SCVkW22WHjHP9NVGmK8ABqzpNV+35GDDuZPZbx8PPNsmC9fxc3p9HFO4=";
+	public boolean MedWand = true;
+	public String MedWandKey = "V+nX3tpfVLdZhnDkVL55cOKUH8kk1C8d1OQYb5aCL6s3t92gO8rByZ/GsvZa9+4+EMONf1EOStDvJjFcyJBSe4ZNgDT8o3UiJy81v9h/Bfmp73KnXKgHpA82fmguCRlBfMFZFY5qV3nrBbdpD11vTzW8YtCxs9Ok6XzjfxB84Ri2VaJKJLBOZnY+x3NDeL6gy9J4FGkxO0j8W2yjqXs9/pHoRmtc1siCXvtjEsGdxS6kUSnJ9fj7Tqm6L9CkIk1A";
+	public boolean Stethoscope = true;
+	public String StethoscopeKey = "LSnOgUFBh/4jbRztM8/laEqgrpd3qwcYpTgoImzEqvgks6Ft4PlKHoFE4RO8usc+c8V+m8/zCcyO08a+s+hxvcDWdHB+QrftCAmKjCdzoiD33eYhjrs3wzjB+p7WUrTc5h1+BvVJCuhmhqbQlKB9VbwLvOSNlWsmkv5cRGGOctuzdW0MZ8OqXkiRYFYZP9MEEajutEqgt9yTa6pRJErp73uZTVq7Dohnczo2Xv26cnHxc4XmA90GivzNXGRbKdzR";
+	public boolean Bongiovi = true;
+	public String BongioviKey = "Gno/X0VSTwAVReTjzggV2a35w7K/GbmYBRDK1ZgA/p2hdb0xvgzEfbYPWb4AaArjT7c/6eoO+bbZyv6O2GJsqcTmIlBhFwYPZrzqoblVvP4qR4fIBARFszVfZ7hN8KQ45kdQHIAUG/zgmolbRWf1LhytSOKuSTwu+e6zkbbaT1Wc91yefoFdG23CGwKeQk4RC8pqD7x+idGDV86ksd5XOrBVIro7/roOOBQZycU3R4TG38cRlsPNu1X9OIWSZv1Z";
+	public boolean Otoscope = true;
+	public String OtoscopeKey = "QSqTU1mjsguT7hxw8dbb/yfzK0FJdfebUxto5pvF/a/s3pc7QiaZxdaWNMOijvVJ9Bxdls4R6tUDGV2JaKpugk6h+dwgL/zosKDM23IWrH6Yekzj29TlpkKHIkFeg2+0mE/dCDlv3jSBhyrypleNXh11Ymwh2CGGCl5Rp1BiJJKY73R0DouSV1Ynryuqc6ebzYxcQ4lkZaP5lu5ltDnInNrTCfWEnJLDiDvrvjfU5lsvXo0n/oDF7qQho6NvTw8H";
+}

@@ -1,0 +1,8 @@
+rootProject.name='MedWand'
+include ':app'
+include ':android-core-bluetooth'
+include ':utility'
+//include ':otoscopecomm'
+include ':libausbc'
+include ':libuvc'
+include ':libnative'

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval" >
+
+    <gradient
+        android:angle="270"
+        android:endColor="@color/mw_light_gray_3"
+        android:startColor="@color/mw_light_gray_3" />
+
+    <size
+        android:height="@dimen/seekbar_thumb_height"
+        android:width="@dimen/seekbar_thumb_height" />
+
+</shape>

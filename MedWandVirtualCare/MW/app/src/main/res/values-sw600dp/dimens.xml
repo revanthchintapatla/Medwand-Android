@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="capture_text_size">16sp</dimen>
+    <dimen name="generic_reading_label_text_size">40sp</dimen>
+    <dimen name="generic_reading_value_text_size">70sp</dimen>
+    <!-- Spo2 Fragment -->
+    <dimen name="spo2_fragment_reading_label_text_size">30sp</dimen>
+</resources>

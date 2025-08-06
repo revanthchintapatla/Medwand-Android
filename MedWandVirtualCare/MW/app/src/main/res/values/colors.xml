@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">@color/mw_blue_new</color>
+    <color name="colorPrimaryDark">@color/mw_blue_new</color>
+    <color name="colorAccent">@color/mw_blue_new</color>
+    <color name="mw_green">@color/mw_blue_new</color>
+    <color name="mw_blue">#48aae7</color>
+    <color name="mw_light_gray">#FFFFFF</color>
+    <color name="mw_light_gray_2">#DDDDDD</color>
+    <color name="brown">#333333</color>
+    <color name="background_gradient_start">#f9f9f9</color>
+    <color name="background_gradient_end">#e6e6e6</color>
+    <color name="mw_dark_gray">#333333</color>
+    <color name="mw_light_gray_3">#808080</color>
+    <color name="mw_light_gray_3_5">#686868</color>
+    <color name="mw_light_gray_4">#424242</color>
+    <color name="mw_light_gray_5">#9F9F9F</color>
+    <color name="dot_default">#b8b8b8</color>
+    <color name="light_green">#5dc492</color>
+    <color name="dark_yellow">#E57373</color>
+    <color name="transparent">#00000000</color>
+    <color name="ecg_background_line">#88F33E86</color>
+    <color name="ecg_big_background_line">#F33E86</color>
+    <color name="ecg_middle_line">#1e88e5</color>
+    <color name="ecg_line">#000000</color>
+    <color name="ecg_axis_value">#000000</color>
+
+    <color name="mw_audio_background">#FDDDDD</color>
+    <color name="mw_audio_signal">#333333</color>
+    <color name="mw_audio_signal_play">#48aae7</color>
+    <color name="mw_audio_signal_recording">#F33E86</color>
+    <color name="mw_camera_selected">#FFEB3B</color>
+    <color name="mw_camera_normal">#FFFFFF</color>
+
+    <color name="mw_progress_back">#9E9E9E</color>
+    <color name="mw_progress_top">#FFEB3B</color>
+
+    <color name="mw_green_2">#5dc492</color>
+    <color name="mw_green_dark_2">#4ea57b</color>
+    <color name="mw_toast_ok">#81C784</color>
+
+    <!--    new colors 03A9F4 -->
+    <color name="mw_blue_new_original">#02aff0</color>
+    <color name="mw_recover_mode">#03A9F4</color>
+    <color name="mw_blue_new">#03A9F4</color>
+    <color name="mw_blue_new_light">#1bc8ff</color>
+    <color name="mw_background">#f9f9f9</color>
+    <color name="mw_red">#F44336</color>
+    <color name="white">#FFFFFF</color>
+    <color name="mw_gray_w">#999999</color>
+    <color name="mw_gray_w_light">#AAAAAA</color>
+    <color name="mw_red_w">#DC3545</color>
+    <color name="mw_red_w_light">#F04664</color>
+    <color name="mw_green_w">#0BAE0A</color>
+    <color name="mw_green_w_light">#14C314</color>
+    <color name="mw_menu_background_w">#F8F9FA</color>
+    <color name="mw_light_gray_w">#E2E6EA</color>
+    <color name="mw_light_gray_summary">#F8F8F8</color>
+    <color name="GRAY">#6E7277</color>
+    <color name="BLACK">#000000</color>
+
+
+    <color name="WHITE_A100">#FF0000</color>
+    <color name="GRAY_200_A100">#FF0000</color>
+    <color name="mw_audio_blue">#F0F8FF</color>
+    <color name="camera_mask_color">#000000</color>
+    <color name="exam_room_information_background">#F7F7F7</color>
+    <color name="line_separator">#DFDFDF</color>
+    <color name="pink_color">#F8D7DA</color>
+    <color name="pink_text_color">#842029</color>
+
+    <color name="button_disabled">#DFDFDF</color>
+    <color name="yellow">#FFEB3B</color>
+    <color name="video_conference_background">#38403F</color>
+    <color name="view_pager_nav_item_color">#999999</color>
+
+</resources>

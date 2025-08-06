@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="com.medwand.clientapp.utility.UtilityManager" />
+
+        <import type="java.util.Locale" />
+
+        <variable
+            name="medWandReading"
+            type="mw.medwandcomm.MedWandReading" />
+
+        <variable
+            name="previousReading"
+            type="mw.medwandcomm.MedWandReading" />
+
+        <variable
+            name="showProgress"
+            type="Boolean" />
+
+        <variable
+            name="isCelsius"
+            type="Boolean" />
+
+        <variable
+            name="timerCount"
+            type="Integer" />
+
+        <variable
+            name="isRemoteExam"
+            type="Boolean" />
+
+        <variable
+            name="currentState"
+            type="String" />
+
+        <variable
+            name="isReading"
+            type="Boolean" />
+
+        <variable
+            name="currentPosition"
+            type="Integer" />
+
+        <variable
+            name="totalImages"
+            type="Integer" />
+
+        <variable
+            name="showPlayVideo"
+            type="Boolean" />
+
+        <variable
+            name="temperatureStatus"
+            type="Integer" />
+
+        <variable
+            name="medwandStatus"
+            type="com.medwand.clientapp.model.MedWandStatusNaming" />
+
+        <variable
+            name="sdkTestReadingValue"
+            type="String" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+        tools:context=".MainActivity">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/layoutMainContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/semi_round_background_with_border"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/toolbar_height"
+                    android:background="@color/mw_blue"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:text="@string/temperature_title"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/toolbar_title_size" />
+
+                    <ImageView
+                        android:id="@+id/helpButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="5dp"
+                        android:src="@drawable/ic_help_24px"
+                        android:tint="@color/white"
+                        android:visibility="visible" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layoutRightContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <RelativeLayout
+                        android:id="@+id/layoutTemperatureContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:visibility="@{showProgress ? View.GONE : View.VISIBLE}">
+
+                        <TextView
+                                android:id="@+id/textViewTemperature"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@{ (medWandReading.TempObject != null &amp;&amp; !medWandReading.TempObject.equals(@string/error) &amp;&amp; medWandReading.TempObject != `Low` &amp;&amp; medWandReading.TempObject != `High`  &amp;&amp; medWandReading.TempObject != `Reading`) ? (String.format(Locale.US, `%.1f`, isCelsius ? UtilityManager.convertToCelsius(Double.parseDouble(medWandReading.TempObject)) : Double.parseDouble(medWandReading.TempObject))) : (medWandReading.TempObject != null ? medWandReading.TempObject : `--`) }"
+                                android:textColor="@color/mw_blue_new"
+                                android:textSize="@dimen/generic_reading_value_text_size"
+                                android:textStyle="bold"
+                                tools:text="50" android:layout_centerInParent="true"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="@dimen/generic_margin"
+                            android:gravity="center"
+                            android:text="@{ isCelsius ? @string/celsius_degree : @string/fahrenheit_degree}"
+                            android:textColor="@color/mw_light_gray_3"
+                            android:textSize="@dimen/generic_reading_label_text_size"
+                            android:textStyle="bold"
+                            tools:text="@string/fahrenheit_degree" />
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/switchContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="20dp"
+                        android:orientation="horizontal"
+                        android:visibility="visible">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="20dp"
+                            android:text="@string/f"
+                            android:textSize="@dimen/generic_switch_label_text_size" />
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/switchDegrees"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:checked="false"
+                            android:theme="@style/SwitchTheme"
+                            android:thumb="@drawable/switch_thumb"
+                            app:track="@drawable/switch_track" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="20dp"
+                            android:text="@string/c"
+                            android:textSize="@dimen/generic_switch_label_text_size" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="@{sdkTestReadingValue != null ? View.VISIBLE : View.GONE}">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/mw_gray_w" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:minHeight="@dimen/generic_info_bar_min_height"
+                        android:text="@{ sdkTestReadingValue }"
+                        android:textColor="@color/mw_red"
+                        android:textSize="@dimen/capture_text_size"
+                        android:textStyle="bold"
+                        tools:text="Not Captured" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="@{timerCount != null || temperatureStatus != 0 ? View.VISIBLE : View.GONE}">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/mw_gray_w" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:minHeight="@dimen/generic_info_bar_min_height"
+                        android:text="@{temperatureStatus == -1 ? @string/error_too_low : ( temperatureStatus == 1 ? @string/error_too_high : temperatureStatus == -2 ? @string/error_ambient_too_low : @string/error_ambient_too_high)}"
+                        android:textColor="@color/mw_red_w"
+                        android:textSize="@dimen/capture_text_size"
+                        android:textStyle="bold"
+                        android:visibility="@{temperatureStatus == 0 || timerCount != null ? View.GONE : View.VISIBLE}" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:minHeight="@dimen/generic_info_bar_min_height"
+                        android:text="@{timerCount != null ? timerCount + `  ` + @string/seconds : `` }"
+                        android:textSize="@dimen/capture_text_size"
+                        android:visibility="@{timerCount != null ? View.VISIBLE : View.GONE}"
+                        tools:text="Invalid Temperature" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="@{ previousReading == null ? View.GONE : View.VISIBLE }">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/mw_gray_w" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:minHeight="@dimen/generic_info_bar_min_height"
+                        android:text="@{ previousReading == null ? `` : (@string/captured + ` - `+ String.format(Locale.US, `%.1f`, isCelsius ? UtilityManager.convertToCelsius(Double.parseDouble(previousReading.TempObject)) : Double.parseDouble(previousReading.TempObject)) + (isCelsius ? @string/celsius_degree : @string/fahrenheit_degree) ) }"
+                        android:textColor="@color/mw_green_w"
+                        android:textSize="@dimen/capture_text_size"
+                        android:textStyle="bold"
+                        tools:text="Not Captured" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="@{medwandStatus == null || medwandStatus.getNaming().isEmpty() ? View.GONE : View.VISIBLE}">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/mw_gray_w" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:minHeight="@dimen/generic_info_bar_min_height"
+                        android:text="@{ medwandStatus == null ? @string/device_no_connected : medwandStatus.getNaming() }"
+                        android:textColor="@color/mw_green_w"
+                        android:textSize="@dimen/capture_text_size"
+                        android:textStyle="bold"
+                        tools:text="Not Captured" />
+                </LinearLayout>
+
+                <ToggleButton
+                    android:id="@+id/buttonStart"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/capture_button_height"
+                    android:background="@drawable/toggle_exam_button"
+                    android:checked="true"
+                    android:text="@string/start_thermometer"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textOff="@string/stop_thermometer"
+                    android:textOn="@string/start_thermometer"
+                    android:textSize="@dimen/capture_text_size"
+                    android:visibility="@{ isRemoteExam ? View.GONE : View.VISIBLE }" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <ProgressBar
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:visibility="@{showProgress ? View.VISIBLE : View.GONE }"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

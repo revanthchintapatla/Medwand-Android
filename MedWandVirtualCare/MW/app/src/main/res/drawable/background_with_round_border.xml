@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--<layer-list xmlns:android="http://schemas.android.com/apk/res/android">-->
+<!--    &lt;!&ndash; Border &ndash;&gt;-->
+<!--    <item>-->
+<!--        <shape-->
+<!--            android:shape="rectangle">-->
+<!--            <solid android:color="#FFFFFF" /> &lt;!&ndash; White background &ndash;&gt;-->
+<!--            <corners android:radius="8dp" /> &lt;!&ndash; Round border with 8dp radius (adjust as needed) &ndash;&gt;-->
+<!--        </shape>-->
+<!--    </item>-->
+<!--    &lt;!&ndash; Background Color &ndash;&gt;-->
+<!--    <item-->
+<!--        android:left="2dp"-->
+<!--        android:right="2dp"-->
+<!--        android:top="2dp"-->
+<!--        android:bottom="2dp">-->
+<!--        <shape-->
+<!--            android:shape="rectangle">-->
+<!--            <solid android:color="#FFFFFF" /> &lt;!&ndash; White background &ndash;&gt;-->
+<!--            <corners android:radius="6dp" /> &lt;!&ndash; Round corners slightly less to create a border effect &ndash;&gt;-->
+<!--        </shape>-->
+<!--    </item>-->
+<!--</layer-list>-->
+    <shape xmlns:android="http://schemas.android.com/apk/res/android">
+        <solid android:color="#E8E8E8" />
+<!--        <stroke android:width="3dp" android:color="#ff0000" />-->
+        <corners android:radius="8dp" />
+<!--        <padding android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp" />-->
+    </shape>

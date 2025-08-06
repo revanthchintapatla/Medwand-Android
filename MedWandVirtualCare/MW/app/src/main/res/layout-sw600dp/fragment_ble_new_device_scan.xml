@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <TextView
+                android:id="@+id/textHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="22sp"
+                android:textColor="@color/BLACK"
+                android:gravity="center"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/textNewDeviceInstruction"
+                tools:text="@string/did_not_find_glucometer"/>
+
+        <TextView
+                android:id="@+id/textNewDeviceInstruction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textColor="@color/BLACK"
+                android:gravity="center"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textHeader"
+                app:layout_constraintBottom_toTopOf="@id/textReferToManual"
+                tools:text="@string/glucometer_pairing_mode"/>
+
+        <TextView
+                android:id="@+id/textReferToManual"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textColor="@color/BLACK"
+                android:gravity="center"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textNewDeviceInstruction"
+                app:layout_constraintBottom_toTopOf="@id/progressBar"
+                tools:text="@string/glucometer_refer_to_manual"/>
+
+
+            <ProgressBar
+                    android:id="@+id/progressBar"
+                    style="?android:attr/progressBarStyleLarge"
+                    android:layout_gravity="center"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:indeterminate="true"
+                    android:indeterminateDrawable="@drawable/circular_spinner_blue"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+
+
+        <Button
+                android:id="@+id/buttonCancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/generic_margin"
+                android:text="@string/cancel"
+                android:background="@drawable/semi_round_button_red"
+                android:textColor="@color/white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/progressBar"
+                app:layout_constraintBottom_toTopOf="@id/buttonManualEntry"/>
+        <Button
+                android:id="@+id/buttonManualEntry"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/capture_button_height"
+                android:layout_marginTop="32dp"
+                android:paddingHorizontal="16dp"
+                android:text="@string/go_to_manual_glucometer_entry"
+                android:textSize="@dimen/generic_text_size"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:background="@drawable/square_button_blue"
+                app:layout_constraintTop_toBottomOf="@id/buttonCancel"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

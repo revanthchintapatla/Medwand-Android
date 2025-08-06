@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="selectedButton"
+            type="Integer" />
+
+        <variable
+            name="remoteExam"
+            type="com.medwand.clientapp.model.RemoteExam" />
+
+        <variable
+            name="isMicMute"
+            type="Boolean" />
+
+        <variable
+            name="isSpeakerMute"
+            type="Boolean" />
+
+        <variable
+            name="isCameraMute"
+            type="Boolean" />
+
+        <variable
+            name="expendedFullScreen"
+            type="Boolean" />
+
+        <variable
+            name="isConferenceFullScreen"
+            type="Boolean" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+        android:keepScreenOn="true"
+        android:orientation="vertical"
+        tools:context=".MainActivity">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/bannerButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/mw_menu_background_w"
+            android:orientation="horizontal"
+            android:visibility="@{isConferenceFullScreen ? View.GONE : View.VISIBLE}"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/imageViewLogo"
+                android:layout_width="175dp"
+                android:layout_height="45dp"
+                android:layout_centerInParent="false"
+                android:layout_marginStart="20dp"
+                android:src="@drawable/med_wand_logo_2"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/buttonExit"
+                android:layout_width="@dimen/sensor_width"
+                android:layout_height="@dimen/toolbar_button_height"
+                android:layout_margin="@dimen/generic_margin"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="@dimen/toolbar_icon_height"
+                        android:layout_height="@dimen/toolbar_icon_height"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="5dp"
+                        android:padding="3dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_notes_medical_solid"
+                        android:tint="@color/mw_blue_new" />
+
+                    <TextView
+                        android:id="@+id/textViewExit"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/review"
+                        android:textAlignment="center"
+                        android:textAllCaps="false"
+                        android:textSize="@dimen/fav_sensors_label_text_size"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cardView" />
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+
+            <ImageView
+                android:id="@+id/buttonHelp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:src="@drawable/ic_help_24px"
+                android:tint="@color/mw_light_gray_3"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <RelativeLayout
+            android:id="@+id/layoutRemoteExamContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="0dp"
+            app:layout_constraintTop_toBottomOf="@+id/bannerButton">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/layoutVideoChat"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="0.4"
+                    android:orientation="vertical">
+
+                    <ScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fillViewport="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:layout_marginTop="3dp"
+                                android:layout_marginBottom="3dp"
+                                android:orientation="horizontal"
+                                android:visibility="@{isConferenceFullScreen ? View.GONE : View.VISIBLE}">
+
+                                <ImageView
+                                    android:id="@+id/imageViewMuteSwitch"
+                                    android:layout_width="30dp"
+                                    android:layout_height="match_parent"
+                                    android:clickable="true"
+                                    android:layout_marginEnd="24dp"
+                                    android:src="@{isMicMute ? @drawable/ic_microphone_slash_solid : @drawable/ic_microphone_solid}"
+                                    android:tint="@{isMicMute ? @color/mw_red : @color/mw_green_w}"
+                                    tools:src="@drawable/ic_microphone_solid" />
+
+                                <ImageView
+                                    android:id="@+id/imageViewMuteSpeaker"
+                                    android:layout_width="20dp"
+                                    android:layout_height="match_parent"
+                                    android:clickable="true"
+                                    android:src="@{isSpeakerMute ? @drawable/ic_headphone_slash_solid : @drawable/ic_headphone_solid}"
+                                    android:tint="@{isSpeakerMute ? @color/mw_red : @color/mw_green_w}"
+                                    android:visibility="gone"
+                                    tools:src="@drawable/ic_headphone_slash_solid" />
+
+                                <ImageView
+                                    android:id="@+id/imageViewVolumeSettings"
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_marginStart="15dp"
+                                    android:layout_marginBottom="5dp"
+                                    android:clickable="true"
+                                    android:src="@drawable/ic_settings"
+                                    android:tint="@color/mw_green_w"
+                                    android:visibility="gone"
+                                    tools:src="@drawable/ic_settings" />
+
+                                <ImageView
+                                    android:id="@+id/imageViewMuteCamera"
+                                    android:layout_width="30dp"
+                                    android:layout_height="match_parent"
+                                    android:clickable="true"
+                                    android:src="@{isCameraMute ? @drawable/ic_video_slash_solid : @drawable/ic_video_solid}"
+                                    android:tint="@{isCameraMute ? @color/mw_red : @color/mw_green_w}"
+                                    tools:src="@drawable/ic_video_slash_solid" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="horizontal" />
+
+                                <Spinner
+                                    android:id="@+id/spinnerCameraSelection"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginStart="10dp" />
+                            </LinearLayout>
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <RelativeLayout
+                                    android:id="@+id/layoutCameraPreview"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:background="@android:color/black"
+                                    android:orientation="vertical"
+                                    app:layout_constraintDimensionRatio="16:9"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent">
+
+                                    <RelativeLayout
+                                        android:id="@+id/videoContainer"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:orientation="vertical"></RelativeLayout>
+
+                                    <Button
+                                        android:id="@+id/buttonJoinConference"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="35dp"
+                                        android:layout_centerInParent="true"
+                                        android:background="@drawable/square_button_blue"
+                                        android:paddingStart="10dp"
+                                        android:paddingEnd="10dp"
+                                        android:text="@string/start_conference"
+                                        android:textAllCaps="false"
+                                        android:textColor="@android:color/white"
+                                        android:textSize="@dimen/generic_button_text_size" />
+
+                                    <ImageView
+                                        android:id="@+id/buttonExpand"
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:layout_alignParentEnd="true"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginEnd="10dp"
+                                        android:src="@drawable/ic_expand_solid"
+                                        tools:src="@drawable/ic_expand_solid" />
+                                </RelativeLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/layoutChatContainer"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:layout_marginTop="4dp"
+                                    android:orientation="vertical"
+                                    android:visibility="@{isConferenceFullScreen ? View.GONE : View.VISIBLE}"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toBottomOf="@+id/layoutCameraPreview" />
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+                        </LinearLayout>
+                    </ScrollView>
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layoutMainContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="0dp"
+                    android:layout_weight=".6"
+                    android:orientation="vertical"
+                    android:visibility="@{isConferenceFullScreen ? View.GONE : View.VISIBLE}">
+
+                    <androidx.viewpager.widget.ViewPager
+                        android:id="@+id/viewpagerContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                    </androidx.viewpager.widget.ViewPager>
+
+                </LinearLayout>
+            </LinearLayout>
+
+        </RelativeLayout>
+    </LinearLayout>
+</layout>

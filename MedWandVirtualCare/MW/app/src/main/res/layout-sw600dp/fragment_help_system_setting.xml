@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="com.medwand.clientapp.utility.UtilityManager" />
+
+        <import type="java.util.Locale" />
+
+        <variable
+            name="showProgress"
+            type="Boolean" />
+
+        <variable
+            name="showButton"
+            type="Boolean" />
+
+        <variable
+            name="appVersion"
+            type="String" />
+
+        <variable
+            name="mwSettings"
+            type="com.medwand.clientapp.model.MWSettings" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/mw_background"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        tools:context=".MainActivity">
+
+        <ImageView
+            android:id="@+id/imageViewLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="10dp"
+            android:src="@drawable/ic_medwand_logo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:labelFor="@+id/imageViewLogo"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toTopOf="@id/linearLayoutButtons"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imageViewLogo">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                app:cardCornerRadius="0dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/semi_round_background_with_border"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:background="@color/mw_blue"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:text="@string/help_system"
+                            android:textColor="@android:color/white"
+                            android:textSize="@dimen/generic_text_size" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutContainerSettings"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:background="@android:color/white"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/home_video_autoplay"
+                                android:textColor="@color/mw_light_gray_3"
+                                android:textSize="@dimen/generic_text_size"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:id="@+id/switchContainer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:visibility="visible">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="20dp"
+                                    android:text="@string/off"
+                                    android:textSize="@dimen/generic_text_size" />
+
+                                <androidx.appcompat.widget.SwitchCompat
+                                    android:id="@+id/switchHome"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="40dp"
+                                    android:checked="@{ mwSettings.autoPlayVideoHome }"
+                                    android:thumb="@drawable/switch_thumb_selector"
+                                    app:track="@drawable/switch_track"
+                                    app:trackTint="@color/switch_track_selector" />
+
+                                <TextView
+                                    android:layout_width="40dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="20dp"
+                                    android:text="@string/on"
+                                    android:textSize="@dimen/generic_text_size" />
+
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+
+                            android:layout_marginTop="20dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/temperature_video_autoplay"
+                                android:textColor="@color/mw_light_gray_3"
+                                android:textSize="@dimen/generic_text_size"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:id="@+id/switchContainer2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:visibility="visible">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="20dp"
+                                    android:text="@string/off"
+                                    android:textSize="@dimen/generic_text_size" />
+
+                                <androidx.appcompat.widget.SwitchCompat
+                                    android:id="@+id/switchTemperature"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="40dp"
+                                    android:checked="@{ mwSettings.autoPlayVideoTemperature }"
+                                    android:thumb="@drawable/switch_thumb_selector"
+                                    app:track="@drawable/switch_track"
+                                    app:trackTint="@color/switch_track_selector" />
+
+                                <TextView
+                                    android:layout_width="40dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="20dp"
+                                    android:text="@string/on"
+                                    android:textSize="@dimen/generic_text_size" />
+
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/stethoscope_video_autoplay"
+                                android:textColor="@color/mw_light_gray_3"
+                                android:textSize="@dimen/generic_text_size"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:id="@+id/switchContainer3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:visibility="visible">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="20dp"
+                                    android:text="@string/off"
+                                    android:textSize="@dimen/generic_text_size" />
+
+                                <androidx.appcompat.widget.SwitchCompat
+                                    android:id="@+id/switchStethoscope"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="40dp"
+                                    android:checked="@{ mwSettings.autoPlayVideoStethoscope }"
+                                    android:thumb="@drawable/switch_thumb_selector"
+                                    app:track="@drawable/switch_track"
+                                    app:trackTint="@color/switch_track_selector" />
+
+                                <TextView
+                                    android:layout_width="40dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="20dp"
+                                    android:text="@string/on"
+                                    android:textSize="@dimen/generic_text_size" />
+
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/showHelpInstructions"
+                                android:textColor="@color/mw_light_gray_3"
+                                android:textSize="@dimen/generic_text_size"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:id="@+id/switchContainer4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="20dp"
+                                    android:text="@string/off"
+                                    android:textSize="@dimen/generic_text_size" />
+
+                                <androidx.appcompat.widget.SwitchCompat
+                                    android:id="@+id/switchHelpInstructions"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checked="@{ mwSettings.showHelpInstructions }"
+                                    android:thumb="@drawable/switch_thumb_selector"
+                                    app:track="@drawable/switch_track"
+                                    app:trackTint="@color/switch_track_selector" />
+
+                                <TextView
+                                    android:layout_width="40dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="20dp"
+                                    android:text="@string/on"
+                                    android:textSize="@dimen/generic_text_size" />
+
+
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/linearLayoutButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="0dp"
+            android:orientation="horizontal"
+            android:visibility="@{ showButton ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toTopOf="@id/linearLayoutMedWandInfo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:visibility="visible">
+
+            <Button
+                android:id="@+id/buttonCancel"
+                android:layout_width="0dp"
+                android:layout_height="35dp"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/square_button_red"
+                android:text="@string/cancel"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/generic_text_size"
+                tools:visibility="visible" />
+
+            <Button
+                android:id="@+id/buttonSave"
+                android:layout_width="0dp"
+                android:layout_height="35dp"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/square_button_green"
+                android:text="@string/save"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/generic_text_size" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/linearLayoutMedWandInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/medwand_virtualcare_application"
+                android:textAlignment="textEnd"
+                android:textColor="@color/mw_dark_gray"
+                android:textSize="@dimen/generic_medwand_info_text_size" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{ appVersion }"
+                android:textAlignment="textEnd"
+                android:textColor="@color/mw_dark_gray"
+                android:textSize="@dimen/generic_medwand_info_text_size"
+                tools:text="Client App v8.3.2.1" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

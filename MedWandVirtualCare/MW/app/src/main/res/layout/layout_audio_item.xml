@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <import type="android.view.View"/>
+        <variable
+            name="showDivider"
+            type="Boolean" />
+        <variable
+            name="audioPath"
+            type="String" />
+        <variable
+            name="audioTime"
+            type="String" />
+        <variable
+            name="filterName"
+            type="String" />
+    </data>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/generic_margin"
+        android:layout_marginEnd="@dimen/generic_margin"
+        android:orientation="vertical">
+        <TextView
+            android:layout_marginTop="@dimen/generic_margin"
+            android:layout_marginStart="70dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{filterName}"
+            android:textSize="@dimen/generic_dialog_title_text_size"
+            tools:text="001 Heart"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="3dp"
+            android:elevation="3dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:gravity="center">
+
+            <ToggleButton
+                android:id="@+id/imageViewPlayButton"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:textOn=""
+                android:textOff=""
+                android:background="@drawable/toggle_play_button"/>
+
+            <SeekBar
+                android:id="@+id/seekBarProgress"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:thumb="@color/transparent"
+                android:progressDrawable="@drawable/audio_seekbar_progress"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/textViewAudioTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{audioTime}"
+                android:textSize="@dimen/generic_dialog_title_text_size"/>
+
+            <Button
+                android:layout_marginStart="@dimen/generic_margin"
+                android:id="@+id/buttonDelete"
+                android:layout_width="70dp"
+                android:layout_height="40dp"
+                android:text="@string/delete"
+                android:textSize="@dimen/generic_button_text_size"
+                android:layout_marginEnd="@dimen/generic_margin"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:background="@drawable/semi_round_button_red"
+                />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/layoutDivider"
+            android:visibility="@{ showDivider ? View.VISIBLE : View.GONE }"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@drawable/dotted_line"
+            android:layout_marginStart="@dimen/generic_margin"
+            android:layout_marginEnd="@dimen/generic_margin"/>
+    </LinearLayout>
+</layout>

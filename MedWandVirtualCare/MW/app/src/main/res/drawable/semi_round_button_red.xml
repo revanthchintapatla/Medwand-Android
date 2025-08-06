@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android" >
+    <item android:state_enabled="false" >
+        <shape android:shape="rectangle"  >
+            <corners android:radius="10dp" />
+            <stroke android:width="3dip" android:color="@color/mw_light_gray_2" />
+            <gradient android:angle="-90" android:startColor="@color/mw_light_gray_2" android:endColor="@color/mw_light_gray_2"  />
+        </shape>
+    </item>
+    <item android:state_pressed="true" >
+        <shape android:shape="rectangle"  >
+            <corners android:radius="10dp" />
+            <stroke android:width="3dip" android:color="@color/mw_red_w_light" />
+            <gradient android:angle="-90" android:startColor="@color/mw_red_w_light" android:endColor="@color/mw_red_w_light"  />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle"  >
+            <corners android:radius="10dp" />
+            <stroke android:width="1dip" android:color="@color/mw_red_w" />
+            <solid android:color="@color/mw_red_w"/>
+        </shape>
+    </item>
+    <item >
+        <shape android:shape="rectangle"  >
+            <corners android:radius="10dp" />
+            <stroke android:width="1dip" android:color="@color/mw_red_w" />
+            <gradient android:angle="-90" android:startColor="@color/mw_red_w" android:endColor="@color/mw_red_w" />
+        </shape>
+    </item>
+</selector>

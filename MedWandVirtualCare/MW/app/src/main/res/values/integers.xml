@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="weight_camera">4</integer>
+    <integer name="weight_chat">6</integer>
+    <integer name="weight_camera_chat">4</integer>
+    <integer name="weight_exam">6</integer>
+    <integer name="weight_zero">0</integer>
+</resources>

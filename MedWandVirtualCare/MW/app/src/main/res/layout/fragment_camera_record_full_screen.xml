@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <import type="android.view.View"/>
+        <import type="com.medwand.clientapp.utility.UtilityManager"/>
+        <import type="java.util.Locale"/>
+        <variable
+            name="medWandReading"
+            type="mw.medwandcomm.MedWandReading" />
+        <variable
+            name="isIrCamera"
+            type="Boolean" />
+        <variable
+            name="recordsAvailable"
+            type="Boolean" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".MainActivity"
+        android:background="@drawable/general_background">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                app:cardCornerRadius="20dp"
+                android:elevation="3dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="5dp" >
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+                    <ImageView
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="20dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:tint="@color/mw_blue_new"
+                        android:src="@drawable/ic_camera_normal"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_marginTop="5dp"
+                            android:layout_marginStart="20dp"
+                            android:layout_gravity="start"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@{isIrCamera ? @string/camera_captures : @string/camera_captures}"
+                            android:textSize="@dimen/camera_control_label_text_size"/>
+
+                        <LinearLayout
+                            android:id="@+id/layoutPhotosContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical">
+                            <TextView
+                                android:visibility="@{recordsAvailable ? View.GONE : View.VISIBLE}"
+                                android:layout_marginTop="25dp"
+                                android:layout_marginBottom="20dp"
+                                android:layout_gravity="center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/mw_red_w"
+                                android:text="@string/no_camera_records"
+                                android:textSize="@dimen/camera_control_label_text_size"/>
+
+                            <ScrollView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <com.medwand.clientapp.ui.custom.MWGridView
+                                    android:id="@+id/gridView"
+                                    android:visibility="@{recordsAvailable ? View.VISIBLE : View.GONE}"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="15dp"
+                                    android:layout_marginEnd="15dp"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginBottom="10dp"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    android:columnWidth="280dp"
+                                    android:gravity="center"
+                                    android:horizontalSpacing="0dp"
+                                    android:verticalSpacing="10dp"
+                                    android:numColumns="1"
+                                    android:padding="0dp"
+                                    android:stretchMode="columnWidth" />
+                            </ScrollView>
+                        </LinearLayout>
+
+
+
+
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

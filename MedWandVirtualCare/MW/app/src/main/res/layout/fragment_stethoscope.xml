@@ -1,0 +1,680 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="mw.medwandcomm.StethoscopeFilter" />
+
+        <variable
+            name="showProgress"
+            type="Boolean" />
+
+        <variable
+            name="hasPermissions"
+            type="Boolean" />
+
+        <variable
+            name="isRecording"
+            type="Boolean" />
+
+        <variable
+            name="isPlayingAudio"
+            type="Boolean" />
+
+        <variable
+            name="isFileRecorded"
+            type="Boolean" />
+
+        <variable
+            name="activeFilter"
+            type="StethoscopeFilter" />
+
+        <variable
+            name="mute"
+            type="Boolean" />
+
+        <variable
+            name="timerCount"
+            type="Integer" />
+
+        <variable
+            name="recordingCount"
+            type="Integer" />
+
+        <variable
+            name="currentState"
+            type="String" />
+
+        <variable
+            name="isRemoteExam"
+            type="Boolean" />
+
+        <variable
+            name="isReading"
+            type="Boolean" />
+
+        <variable
+            name="currentPosition"
+            type="Integer" />
+
+        <variable
+            name="totalImages"
+            type="Integer" />
+
+        <variable
+            name="showPlayVideo"
+            type="Boolean" />
+
+        <variable
+            name="enableReviewButton"
+            type="Boolean" />
+
+        <variable
+            name="medwandStatus"
+            type="String" />
+        <variable
+            name="isStethoscopeFound"
+            type="Boolean"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".MainActivity">
+
+        <RelativeLayout
+            android:id="@+id/layoutMainContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="@{isStethoscopeFound ? View.VISIBLE : View.GONE}"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="0dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/semi_round_background_with_border"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/layoutTopBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/toolbar_height"
+                        android:background="@color/mw_blue"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:text="@string/stethoscope_title"
+                            android:textColor="@android:color/white"
+                            android:textSize="@dimen/toolbar_title_size" />
+
+                        <ImageView
+                            android:id="@+id/helpButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:padding="5dp"
+                            android:src="@drawable/ic_help_24px"
+                            android:tint="@color/white"
+                            android:visibility="visible" />
+
+                        <ImageView
+                            android:id="@+id/buttonSettingsStethoscope"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_settings"
+                            android:tint="@color/white"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutRightContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:orientation="vertical"
+                        app:layout_constraintBottom_toTopOf="@id/layoutTimer"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/layoutTopBar">
+
+                        <com.medwand.clientapp.ui.custom.MWAudio
+                            android:id="@+id/mwAudio"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:background="@color/mw_audio_blue"
+                            android:visibility="@{isStethoscopeFound ? View.VISIBLE : View.GONE}"
+                            app:layout_constraintBottom_toTopOf="@id/layoutControlsButtons"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/generic_margin"
+                            android:visibility="@{ isRemoteExam ? View.GONE : View.VISIBLE }"
+                            app:cardCornerRadius="0dp"
+                            app:cardElevation="0dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/square_background_with_border"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/toolbar_height"
+                                    android:background="@color/mw_blue"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:text="@string/modes"
+                                        android:textAlignment="center"
+                                        android:textColor="@android:color/white"
+                                        android:textSize="@dimen/toolbar_title_size" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/layoutModesContainer"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:visibility="@{isStethoscopeFound ? View.VISIBLE : View.GONE}"
+                                    android:orientation="vertical">
+
+                                    <androidx.constraintlayout.widget.ConstraintLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        tools:context=".MainActivity">
+
+                                        <LinearLayout
+                                            android:id="@+id/layoutModes"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:orientation="horizontal"
+                                            app:layout_constraintBottom_toBottomOf="parent"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toTopOf="parent">
+
+                                            <androidx.cardview.widget.CardView
+                                                android:id="@+id/buttonDefault"
+                                                android:layout_width="0dp"
+                                                android:layout_height="80dp"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginTop="10dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_weight="1"
+                                                android:cardBackgroundColor="@{activeFilter == StethoscopeFilter.Default ? @color/mw_light_gray_w : @color/white}"
+                                                app:cardCornerRadius="10dp"
+                                                app:cardElevation="0dp">
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_marginTop="10dp"
+                                                    android:gravity="center_horizontal"
+                                                    android:orientation="vertical"
+                                                    app:layout_constraintBottom_toBottomOf="parent"
+                                                    app:layout_constraintEnd_toEndOf="parent"
+                                                    app:layout_constraintStart_toStartOf="parent"
+                                                    app:layout_constraintTop_toTopOf="parent">
+
+                                                    <ImageView
+                                                        android:layout_width="35dp"
+                                                        android:layout_height="35dp"
+                                                        android:src="@drawable/ic_volume_off"
+                                                        android:tint="@{activeFilter == StethoscopeFilter.Default ? @color/mw_green_w : @color/mw_light_gray_5}" />
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="5dp"
+                                                        android:text="@string/off"
+                                                        android:textAlignment="center"
+                                                        android:textColor="@color/mw_dark_gray"
+                                                        android:textSize="@dimen/mode_font_size" />
+
+                                                </LinearLayout>
+                                            </androidx.cardview.widget.CardView>
+
+                                            <androidx.cardview.widget.CardView
+                                                android:id="@+id/buttonHeart"
+                                                android:layout_width="0dp"
+                                                android:layout_height="80dp"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginTop="10dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_weight="1"
+                                                android:cardBackgroundColor="@{activeFilter == StethoscopeFilter.Heart ? @color/mw_light_gray_w : @color/white}"
+                                                app:cardCornerRadius="10dp"
+                                                app:cardElevation="0dp">
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_marginTop="10dp"
+                                                    android:gravity="center_horizontal"
+                                                    android:orientation="vertical"
+                                                    app:layout_constraintBottom_toBottomOf="parent"
+                                                    app:layout_constraintEnd_toEndOf="parent"
+                                                    app:layout_constraintStart_toStartOf="parent"
+                                                    app:layout_constraintTop_toTopOf="parent">
+
+                                                    <ImageView
+                                                        android:layout_width="35dp"
+                                                        android:layout_height="35dp"
+                                                        android:src="@drawable/ic_ecg"
+                                                        android:tint="@{activeFilter == StethoscopeFilter.Heart ? @color/mw_green_w : @color/mw_light_gray_5}" />
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="5dp"
+                                                        android:text="@string/heart_sound"
+                                                        android:textAlignment="center"
+                                                        android:textColor="@color/mw_dark_gray"
+                                                        android:textSize="@dimen/mode_font_size" />
+
+                                                </LinearLayout>
+                                            </androidx.cardview.widget.CardView>
+
+                                            <androidx.cardview.widget.CardView
+                                                android:id="@+id/buttonLung"
+                                                android:layout_width="0dp"
+                                                android:layout_height="80dp"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginTop="10dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_weight="1"
+                                                app:cardBackgroundColor="@{activeFilter == StethoscopeFilter.Lungs ? @color/mw_light_gray_w : @color/white}"
+                                                app:cardCornerRadius="10dp"
+                                                app:cardElevation="0dp">
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_marginTop="10dp"
+                                                    android:gravity="center_horizontal"
+                                                    android:orientation="vertical"
+                                                    app:layout_constraintBottom_toBottomOf="parent"
+                                                    app:layout_constraintEnd_toEndOf="parent"
+                                                    app:layout_constraintStart_toStartOf="parent"
+                                                    app:layout_constraintTop_toTopOf="parent">
+
+                                                    <ImageView
+                                                        android:layout_width="35dp"
+                                                        android:layout_height="35dp"
+                                                        android:src="@drawable/ic_stethoscope_filter"
+                                                        android:tint="@{activeFilter == StethoscopeFilter.Lungs ? @color/mw_green_w : @color/mw_light_gray_5}" />
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="5dp"
+                                                        android:text="@string/lungs_sound"
+                                                        android:textAlignment="center"
+                                                        android:textColor="@color/mw_dark_gray"
+                                                        android:textSize="@dimen/mode_font_size" />
+
+                                                </LinearLayout>
+                                            </androidx.cardview.widget.CardView>
+
+                                            <androidx.cardview.widget.CardView
+                                                android:id="@+id/buttonBowel"
+                                                android:layout_width="0dp"
+                                                android:layout_height="80dp"
+                                                android:layout_marginStart="5dp"
+                                                android:layout_marginTop="10dp"
+                                                android:layout_marginEnd="5dp"
+                                                android:layout_weight="1"
+                                                app:cardBackgroundColor="@{activeFilter == StethoscopeFilter.Bowel ? @color/mw_light_gray_w : @color/white}"
+                                                app:cardCornerRadius="10dp"
+                                                app:cardElevation="0dp">
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="match_parent"
+                                                    android:layout_marginTop="10dp"
+                                                    android:gravity="center_horizontal"
+                                                    android:orientation="vertical"
+                                                    app:layout_constraintBottom_toBottomOf="parent"
+                                                    app:layout_constraintEnd_toEndOf="parent"
+                                                    app:layout_constraintStart_toStartOf="parent"
+                                                    app:layout_constraintTop_toTopOf="parent">
+
+                                                    <ImageView
+                                                        android:layout_width="35dp"
+                                                        android:layout_height="35dp"
+                                                        android:src="@drawable/ic_bowel_filter_on"
+                                                        android:tint="@{activeFilter == StethoscopeFilter.Bowel ? @color/mw_green_w : @color/mw_light_gray_5}" />
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="5dp"
+                                                        android:text="@string/abdominal_sound"
+                                                        android:textAlignment="center"
+                                                        android:textColor="@color/mw_dark_gray"
+                                                        android:textSize="@dimen/mode_font_size" />
+
+                                                </LinearLayout>
+                                            </androidx.cardview.widget.CardView>
+
+                                        </LinearLayout>
+                                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                </LinearLayout>
+
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <LinearLayout
+                            android:id="@+id/layoutControlsButtons"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            app:layout_constraintBottom_toTopOf="@id/buttonRecord"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="10dp"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal"
+                                android:visibility="@{isRemoteExam ? View.GONE : View.VISIBLE}">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/master_volume"
+                                        android:textAlignment="center"
+                                        android:textColor="@color/mw_light_gray_4"
+                                        android:textStyle="bold" />
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:layout_margin="5dp"
+                                        android:gravity="center"
+                                        android:orientation="horizontal">
+
+                                        <ImageView
+                                            android:id="@+id/decreaseMasterVolume"
+                                            android:layout_width="34dp"
+                                            android:layout_height="34dp"
+                                            android:layout_marginEnd="0dp"
+                                            android:src="@drawable/ic_minus"
+                                            android:tint="@color/mw_blue"
+                                            android:visibility="gone" />
+
+                                        <SeekBar
+                                            android:id="@+id/seekBarMasterVolume"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:layout_margin="0dp"
+                                            android:layout_weight="1"
+                                            android:max="100"
+                                            android:min="0"
+                                            android:padding="0dp"
+                                            android:progress="0"
+                                            android:progressDrawable="@drawable/camera_seekbar_progress"
+                                            android:thumb="@drawable/camera_seekbar_thumb" />
+                                        <!--
+
+                                                                                    android:thumb="@drawable/ic_pointer"
+                                                                                    android:progressDrawable="@color/mw_blue"-->
+                                        <ImageView
+                                            android:id="@+id/increaseMasterVolume"
+                                            android:layout_width="34dp"
+                                            android:layout_height="34dp"
+                                            android:layout_marginStart="0dp"
+                                            android:src="@drawable/ic_plus"
+                                            android:tint="@color/mw_blue"
+                                            android:visibility="gone" />
+
+                                    </LinearLayout>
+
+
+                                </LinearLayout>
+
+                                <LinearLayout
+
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginStart="20dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:visibility="visible">
+
+                                    <TextView
+                                        android:id="@+id/textViewMedWandVolume"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/medwand_volume"
+                                        android:textAlignment="center"
+                                        android:textColor="@color/mw_light_gray_4"
+                                        android:textStyle="bold" />
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:layout_margin="5dp"
+                                        android:gravity="center"
+                                        android:orientation="horizontal">
+
+                                        <ImageView
+                                            android:id="@+id/decreaseMedWandVolume"
+                                            android:layout_width="34dp"
+                                            android:layout_height="34dp"
+                                            android:layout_marginEnd="0dp"
+                                            android:src="@drawable/ic_minus"
+                                            android:tint="@color/mw_blue"
+                                            android:visibility="gone" />
+
+                                        <SeekBar
+                                            android:id="@+id/seekBarMedWandVolume"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:layout_margin="0dp"
+                                            android:layout_weight="1"
+                                            android:max="36"
+                                            android:min="0"
+                                            android:padding="0dp"
+                                            android:progress="0"
+                                            android:progressDrawable="@drawable/camera_seekbar_progress"
+                                            android:thumb="@drawable/camera_seekbar_thumb" />
+                                        <!--
+
+                                                                                    android:thumb="@drawable/ic_pointer"
+                                                                                    android:progressDrawable="@color/mw_blue"-->
+                                        <ImageView
+                                            android:id="@+id/increaseMedWandVolume"
+                                            android:layout_width="34dp"
+                                            android:layout_height="34dp"
+                                            android:layout_marginStart="0dp"
+                                            android:src="@drawable/ic_plus"
+                                            android:tint="@color/mw_blue"
+                                            android:visibility="gone" />
+
+                                    </LinearLayout>
+
+
+                                </LinearLayout>
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutTimer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="@{isReading &amp;&amp; timerCount != null ? View.VISIBLE : View.GONE}"
+                        app:layout_constraintBottom_toTopOf="@id/layoutReview"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/mw_gray_w"
+                            android:orientation="vertical" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:minHeight="@dimen/generic_info_bar_min_height"
+                            android:text="@{timerCount != null ? timerCount + `  ` + @string/seconds : `` }"
+                            android:textSize="@dimen/generic_review_text_size"
+                            tools:text="3 seconds" />
+                    </LinearLayout>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layoutReview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="@{ (recordingCount == null || recordingCount == 0 || isRemoteExam) ? View.GONE : View.VISIBLE }"
+                        app:layout_constraintBottom_toTopOf="@id/layoutCapture"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent">
+
+                        <View
+                            android:id="@+id/viewReviewSeparator"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/mw_gray_w"
+                            android:orientation="vertical"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@{(recordingCount == null || recordingCount == 0) ? @string/no_captured :  (@string/captured + ` - ` + recordingCount ) }"
+                            android:textColor="@color/mw_green_w"
+                            android:textSize="@dimen/generic_review_text_size"
+                            android:textStyle="bold"
+                            app:layout_constraintBottom_toBottomOf="@id/buttonReview"
+                            app:layout_constraintEnd_toStartOf="@id/buttonReview"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="@id/buttonReview"
+                            tools:text="@string/no_captured" />
+
+                        <Button
+                            android:id="@+id/buttonReview"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/generic_review_button_height"
+                            android:layout_margin="@dimen/generic_margin"
+                            android:background="@drawable/semi_round_button_blue"
+                            android:text="@string/review_txt"
+                            android:textAllCaps="false"
+                            android:textColor="@android:color/white"
+                            android:textSize="@dimen/generic_review_text_size"
+                            android:enabled="@{enableReviewButton}"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/viewReviewSeparator" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutCapture"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="@{ medwandStatus == null ? View.GONE : View.VISIBLE}"
+                        app:layout_constraintBottom_toTopOf="@id/buttonRecord"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/mw_gray_w"
+                            android:orientation="vertical" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:minHeight="@dimen/generic_info_bar_min_height"
+                            android:text="@{ medwandStatus == null ? @string/device_no_connected : medwandStatus }"
+                            android:textColor="@color/mw_green_w"
+                            android:textSize="@dimen/capture_text_size"
+                            android:textStyle="bold"
+                            tools:text="Not Captured" />
+                    </LinearLayout>
+
+                    <ToggleButton
+                        android:id="@+id/buttonRecord"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/capture_button_height"
+                        android:background="@drawable/toggle_exam_button"
+                        android:checked="true"
+                        android:text="@string/start_stethoscope"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textOff="@string/stop_stethoscope"
+                        android:textOn="@string/start_stethoscope"
+                        android:textSize="@dimen/generic_button_text_size"
+                        android:visibility="@{ isRemoteExam ? View.GONE : View.VISIBLE }"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+            <include
+                android:id="@+id/layoutSensorUnavailable"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clickable="false"
+                android:visibility="@{isStethoscopeFound ? View.GONE : View.VISIBLE}"
+                layout="@layout/layout_sensor_unavailable_overlay"
+                tools:visibility="gone"/>
+        </RelativeLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

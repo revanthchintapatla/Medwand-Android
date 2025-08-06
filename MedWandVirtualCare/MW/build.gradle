@@ -1,0 +1,72 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    ext {
+        kotlin_version = '2.0.20'
+    }
+    repositories {
+        google()
+        jcenter()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url 'https://jitpack.io' }
+        flatDir {
+            dirs 'libs'
+        }
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.10.1'
+        //classpath 'com.guardsquare:proguard-gradle:7.3.0'
+        classpath "androidx.navigation:navigation-safe-args-gradle-plugin:2.9.1"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+//        configurations.all {
+//            resolutionStrategy {
+//                // Override the default version of ProGuard with the most recent one.
+//                dependencySubstitution {
+//                    substitute module('net.sf.proguard:proguard-gradle') with module('com.guardsquare:proguard-gradle:7.3.0')
+//                }
+//            }
+//        }
+}
+
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        flatDir {
+            dirs 'libs/aars'
+        }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+// Camera Library dependency versions
+ext {
+    androidXVersion = '1.3.1'
+    versionCompiler = 35
+    versionTarget = 35
+    minSdkVersion = 19
+    versionCode = 126
+    versionNameString = '3.3.3'
+    javaSourceCompatibility = JavaVersion.VERSION_1_8
+    javaTargetCompatibility = JavaVersion.VERSION_1_8
+//    ndkVersion = '21.0.6113669'
+    supportLibVersion = '27.1.1'
+    versionBuildTool = '27.0.3'
+    kotlinCoreVersion = '1.3.2'
+    kotlinCoroutines = '1.3.9'
+    materialVersion = '1.3.0'
+    constraintlayoutVersion = '2.0.4'
+    lifecycle_version = '2.2.0'
+    quick_version= '2.9.50'
+    dialog_version= '3.2.1'
+    bugly_version = '3.4.4'
+    bugly_native_version = '3.9.0'
+}

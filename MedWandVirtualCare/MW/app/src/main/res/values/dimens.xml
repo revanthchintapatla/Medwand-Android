@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dimen_14_dp">14dp</dimen>
+    <dimen name="dimen_16_dp">16dp</dimen>
+    <dimen name="dimen_18_dp">18dp</dimen>
+    <dimen name="audio_chart_height">200dp</dimen>
+    <dimen name="distanceCameraControls">40dp</dimen>
+    <dimen name="distanceCameraCaptureButton">120dp</dimen>
+    <dimen name="progressStrokeWidth">8dp</dimen>
+    <dimen name="dotRadio">5dp</dimen>
+    <dimen name="imageMargin">5dp</dimen>
+    <dimen name="snackbarMargin">10dp</dimen>
+    <dimen name="ecgRecordHeight">500dp</dimen>
+    <dimen name="ecgRecordMarginTop">10dp</dimen>
+    <dimen name="marginTopVideo">140dp</dimen>
+    <dimen name="marginRightVideo">10dp</dimen>
+    <dimen name="videoWidth">250dp</dimen>
+    <dimen name="videoHeight">160dp</dimen>
+    <dimen name="dimen_button_separation">3dp</dimen>
+
+    <dimen name="audioAmplitudeSeparation">1dp</dimen>
+    <dimen name="audioStrokeWidth">1dp</dimen>
+    <dimen name="dimen_20_dp">20dp</dimen>
+    <dimen name="title_bar_height">34dp</dimen>
+    <dimen name="dialog_button_height">35dp</dimen>
+
+    <dimen name="dimen_10_dp">10dp</dimen>
+    <dimen name="dimen_0_dp">0dp</dimen>
+    <dimen name="toolbar_title_size">18sp</dimen>
+    <dimen name="toolbar_height">35dp</dimen>
+    <dimen name="capture_button_height">35dp</dimen>
+    <dimen name="generic_margin">8dp</dimen>
+    <dimen name="sensor_button_horizontal_margin">2dp</dimen>
+    <dimen name="capture_text_size">14sp</dimen>
+    <dimen name="zero">0dp</dimen>
+    <dimen name="mode_font_size">10sp</dimen>
+    <dimen name="manual_entry_font_size">16sp</dimen>
+
+    <dimen name="sensor_width">80dp</dimen>
+    <dimen name="dimen_table_height">70dp</dimen>
+    <dimen name="switch_height">20dp</dimen>
+    <dimen name="switch_width">2dp</dimen>
+    <dimen name="seekbar_height">6dp</dimen>
+    <dimen name="seekbar_thumb_height">18dp</dimen>
+    <dimen name="toolbar_button_height">48dp</dimen>
+    <dimen name="toolbar_icon_height">22dp</dimen>
+    <dimen name="dimen_table_height_portrait">110dp</dimen>
+    <dimen name="remote_exam_start_conference_text_size">16sp</dimen>
+
+    <dimen name="summary_card_corner_radius">10dp</dimen>
+
+    <dimen name="drawer_portrait_image_padding">10dp</dimen>
+    <dimen name="drawer_image_size">48dp</dimen>
+
+    <!-- Connect To Device Fragment -->
+    <dimen name="connect_to_device_large_button_text_size">28sp</dimen>
+    <dimen name="connect_to_device_text_size">20sp</dimen>
+    <dimen name="connect_to_device_large_text_size">64sp</dimen>
+
+    <!-- Glucometer Fragment -->
+    <dimen name="glucometer_fragment_xxl_text_size">90sp</dimen>
+    <dimen name="glucometer_fragment_small_text_size">10sp</dimen>
+    <dimen name="glucometer_fragment_med_text_size">20sp</dimen>
+    <dimen name="glucometer_fragment_large_text_size">30sp</dimen>
+
+    <!-- Firmware Check Fragment -->
+    <dimen name="firmware_check_fragment_title_text_size">18sp</dimen>
+    <dimen name="firmware_check_fragment_button_text_size">16sp</dimen>
+    <dimen name="firmware_check_fragment_info_text_size">14sp</dimen>
+
+    <!-- Login Fragment -->
+    <dimen name="login_check_fragment_large_text_size">18sp</dimen>
+    <dimen name="login_check_fragment_med_text_size">16sp</dimen>
+    <dimen name="login_check_fragment_small_text_size">14sp</dimen>
+
+    <!-- Other Vitals Fragment -->
+    <dimen name="other_vitals_bp_slash_text_size">30sp</dimen>
+    <dimen name="other_vitals_reading_label_text_size">26sp</dimen>
+    <dimen name="other_vitals_reading_unit_text_size">20sp</dimen>
+
+    <!-- Camera Fragment -->
+    <dimen name="camera_fragment_count_down_text_size">100sp</dimen>
+
+    <!-- Qt Medical Fragment -->
+    <dimen name="qt_medical_fragment_med_text_size">18sp</dimen>
+
+    <!-- Remote Stethoscope Fragment -->
+    <dimen name="remote_stethoscope_button_label_text_size">12sp</dimen>
+
+    <!-- ECG Fragment -->
+    <dimen name="ecg_fragment_label_text_size">14sp</dimen>
+
+    <!-- Blood Pressure -->
+    <dimen name="blood_pressure_status_text_size">16sp</dimen>
+
+    <!--  Sensor Toolbar  -->
+    <dimen name="sensor_button_text_size_max">11sp</dimen>
+    <dimen name="sensor_button_text_size_min">9sp</dimen>
+    <dimen name="remote_exam_finish_button_width">130dp</dimen>
+
+    <!-- Self Exam Fragment -->
+    <dimen name="self_exam_sensor_label_text_size">10sp</dimen>
+    <dimen name="self_exam_large_text_size">22sp</dimen>
+    <dimen name="self_exam_xl_text_size">28sp</dimen>
+
+    <!-- Self Exam Record Fragment -->
+    <dimen name="self_exam_record_patient_title_text_size">18sp</dimen>
+    <dimen name="self_exam_record_section_title_text_size">16sp</dimen>
+    <dimen name="self_exam_record_section_device_name_text_size">12sp</dimen>
+    <dimen name="self_exam_record_section_value_text_size">21sp</dimen>
+    <dimen name="self_exam_record_section_unit_text_size">16sp</dimen>
+    <dimen name="self_exam_record_button_text_size">16sp</dimen>
+
+    <!-- Settings Fragment -->
+    <dimen name="settings_bottom_info_text_size">14sp</dimen>
+    <dimen name="settings_bottom_large_text_size">18sp</dimen>
+    <dimen name="settings_bottom_xl_text_size">28sp</dimen>
+
+    <!-- Software Upgrade Fragment -->
+    <dimen name="software_upgrade_small_text_size">14sp</dimen>
+    <dimen name="software_upgrade_med_text_size">18sp</dimen>
+    <dimen name="software_upgrade_large_text_size">25sp</dimen>
+    <dimen name="software_upgrade_xl_text_size">67sp</dimen>
+
+    <!-- Spo2 Fragment -->
+    <dimen name="spo2_fragment_reading_value_text_size">40sp</dimen>
+    <dimen name="spo2_fragment_reading_label_text_size">24sp</dimen>
+    <dimen name="spo2_fragment_standard_text_size">14sp</dimen>
+
+    <!-- Audio Item Layout -->
+    <dimen name="audio_item_time_text_size">14sp</dimen>
+
+    <!-- BLE Choice Dialog -->
+    <dimen name="ble_choice_dialog_text_size">14sp</dimen>
+
+    <!-- Camera Controls Layout -->
+    <dimen name="camera_control_label_text_size">14sp</dimen>
+    <dimen name="camera_control_reset_text_size">8sp</dimen>
+    <dimen name="camera_control_zoom_button_text_size">28sp</dimen>
+
+    <!-- Chat Message Layout -->
+    <dimen name="chat_message_text_size">16sp</dimen>
+
+    <!-- Stethoscope Settings Dialog -->
+    <dimen name="stethoscope_settings_title_text_size">20sp</dimen>
+
+    <!-- Drawer Layout -->
+    <dimen name="drawer_item_text_size">18sp</dimen>
+
+    <!-- Fav Sensors Dialog -->
+    <dimen name="fav_sensors_title_text_size">18sp</dimen>
+    <dimen name="fav_sensors_label_text_size">10sp</dimen>
+
+    <!-- Information Template Layout -->
+    <dimen name="information_layout_page_counter_text_size">18sp</dimen>
+
+    <!-- Invite Dialog Layout -->
+    <dimen name="invite_url_text_size">25sp</dimen>
+    <dimen name="invite_code_text_size">45sp</dimen>
+
+    <!-- Records Item Layout -->
+    <dimen name="records_item_date_text_size">14sp</dimen>
+    <dimen name="records_item_value_text_size">24sp</dimen>
+    <dimen name="records_delete_button_text_size">16sp</dimen>
+    <dimen name="records_item_unit_text_size">18sp</dimen>
+    <dimen name="records_item_bpm_text_size">12sp</dimen>
+
+    <!-- Search List Item Layout -->
+    <dimen name="search_item_facility_address_text_size">12sp</dimen>
+    <dimen name="search_item_facility_name_text_size">16sp</dimen>
+
+    <!-- Select Custom Alert Dialog -->
+    <dimen name="select_custom_alert_dialog_text_size">20sp</dimen>
+
+    <!-- Tutorial Base Fragment -->
+    <dimen name="tutorial_prev_next_text_size">12sp</dimen>
+
+    <!-- Pain Level Fragment -->
+    <dimen name="pain_level_num_text_size">14sp</dimen>
+    <dimen name="pain_level_description_text_size">10sp</dimen>
+    <dimen name="pain_ad_phone_text_size">12sp</dimen>
+
+    <!-- Omron Wizard Dialog -->
+    <dimen name="min_height_omron_wizard">400dp</dimen>
+    <dimen name="min_width_omron_wizard">700dp</dimen>
+
+    <!-- Generic Text Sizes -->
+    <dimen name="generic_button_text_size">16sp</dimen>
+    <dimen name="generic_text_size">16sp</dimen>
+    <dimen name="generic_switch_label_text_size">16sp</dimen>
+    <dimen name="generic_medwand_info_text_size">14sp</dimen>
+    <dimen name="generic_reading_label_text_size">24sp</dimen>
+    <dimen name="generic_reading_value_text_size">50sp</dimen>
+    <dimen name="generic_review_text_size">14sp</dimen>
+    <dimen name="generic_dialog_title_text_size">14sp</dimen>
+    <dimen name="generic_dialog_text_size">16sp</dimen>
+    <dimen name="generic_dialog_button_text_size">16sp</dimen>
+
+    <!-- Generic Size Dimension -->
+    <dimen name="generic_review_button_height">24dp</dimen>
+    <dimen name="generic_info_bar_min_height">30dp</dimen>
+
+    <!-- Generic View Sizes -->
+    <dimen name="generic_dialog_button_height">35dp</dimen>
+    <dimen name="view_pager_nav_dot_size">4dp</dimen>
+
+    <!-- Summary Sensors -->
+    <dimen name="summary_sensor_width">200dp</dimen>
+    <dimen name="summary_sensor_height">150dp</dimen>
+    <dimen name="summary_camera_item_width">160dp</dimen>
+    <dimen name="summary_camera_item_height">200dp</dimen>
+</resources>

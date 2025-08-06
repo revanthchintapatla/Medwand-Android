@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="com.medwand.clientapp.utility.UtilityManager" />
+
+        <import type="java.util.Locale" />
+
+        <variable
+            name="showProgress"
+            type="Boolean" />
+
+        <variable
+            name="appVersion"
+            type="String" />
+
+        <variable
+            name="deviceFirmwareVersion"
+            type="String" />
+
+        <variable
+            name="medwandVersion"
+            type="String" />
+
+        <variable
+            name="enableMedWandApp"
+            type="Boolean" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="@{ enableMedWandApp ? View.GONE : View.VISIBLE}">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/white"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="@{ enableMedWandApp ? View.GONE : View.VISIBLE}">
+
+                <ImageView
+                    android:id="@+id/medwandLogo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:layout_marginTop="50dp"
+                    android:src="@drawable/ic_medwand_logo"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <Button
+                            android:id="@+id/buttonOfflineMode"
+                            android:layout_width="400dp"
+                            android:layout_height="35dp"
+                            android:background="@drawable/square_button_green"
+                            android:text="@string/start_demo_mode"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/generic_button_text_size"/>
+
+                    <Button
+                        android:id="@+id/buttonDemoMode"
+                        android:layout_width="400dp"
+                        android:layout_height="35dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/square_button_blue"
+                        android:text="@string/training_mode"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/generic_button_text_size" />
+
+                    <Button
+                        android:id="@+id/buttonAbout"
+                        android:layout_width="400dp"
+                        android:layout_height="35dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/square_button_gray"
+                        android:text="@string/about"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/generic_button_text_size" />
+
+                    <Button
+                            android:id="@+id/buttonMedWandInfo"
+                            android:layout_width="400dp"
+                            android:layout_height="35dp"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/square_button_gray"
+                            android:text="@string/medwand_information"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/generic_button_text_size" />
+
+                    <Button
+                        android:id="@+id/buttonExitApp"
+                        android:layout_width="400dp"
+                        android:layout_height="35dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/square_button_red"
+                        android:text="@string/exit"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/generic_button_text_size" />
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="110dp"
+                    android:layout_marginBottom="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/support_phone"
+                                android:textAlignment="textEnd"
+                                android:textColor="@color/mw_dark_gray"
+                                android:textSize="@dimen/login_check_fragment_small_text_size" />
+
+                            <TextView
+                                android:id="@+id/textPrivacyPolicy"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="5dp"
+                                android:text="@string/support_privacy_policy"
+                                android:textAlignment="textEnd"
+                                android:textColor="@android:color/holo_blue_dark"
+                                android:textSize="@dimen/login_check_fragment_small_text_size" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/medwand_virtualcare_application"
+                                android:textAlignment="textEnd"
+                                android:textColor="@color/mw_dark_gray"
+                                android:textSize="@dimen/login_check_fragment_small_text_size" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@{ appVersion }"
+                                android:textAlignment="textEnd"
+                                android:textColor="@color/mw_dark_gray"
+                                android:textSize="@dimen/login_check_fragment_small_text_size"
+                                tools:text="Client App v8.3.2.1" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@{ deviceFirmwareVersion }"
+                                android:textAlignment="textEnd"
+                                android:textColor="@color/mw_dark_gray"
+                                android:textSize="@dimen/login_check_fragment_small_text_size"
+                                tools:text="Firmware v2.0.0.0" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/buttonSettings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginEnd="20dp"
+                        android:background="@drawable/square_button_gray"
+                        android:text="@string/settings"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/login_check_fragment_med_text_size" />
+                </RelativeLayout>
+
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/mw_background"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:visibility="@{ enableMedWandApp ? View.VISIBLE : View.GONE}"
+            tools:context=".MainActivity">
+
+            <ImageView
+                android:id="@+id/imageViewLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:layout_marginTop="10dp"
+                android:src="@drawable/ic_medwand_logo"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <LinearLayout
+                android:id="@+id/layoutContainer"
+                android:layout_width="500dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="100dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/imageViewLogo">
+
+                <Button
+                    android:id="@+id/buttonStartMedWand"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/semi_round_button_blue"
+                    android:text="@string/startMedWand"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/login_check_fragment_med_text_size" />
+
+                <Button
+                    android:id="@+id/buttonStartRemote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/semi_round_button_blue"
+                    android:text="@string/remote_exam"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/login_check_fragment_med_text_size"
+                    android:visibility="visible" />
+
+                <Button
+                    android:id="@+id/buttonStoredData"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/semi_round_button_gray"
+                    android:text="@string/storedData"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/login_check_fragment_med_text_size"
+                    android:visibility="gone" />
+                <!--                <Button-->
+                <!--                    android:id="@+id/buttonExit"-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_marginTop="10dp"-->
+                <!--                    android:text="@string/exit"-->
+                <!--                    android:textSize="16dp"-->
+                <!--                    android:textAllCaps="false"-->
+                <!--                    android:textColor="@android:color/white"-->
+                <!--                    android:background="@drawable/semi_round_button_red"-->
+                <!--                    />-->
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutFooter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{ appVersion }"
+                    android:textAlignment="textEnd"
+                    android:textColor="@color/mw_dark_gray"
+                    android:textSize="@dimen/login_check_fragment_large_text_size"
+                    tools:text="Client App v8.3.2.1" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{ medwandVersion}"
+                    android:textAlignment="textEnd"
+                    android:textColor="@color/mw_dark_gray"
+                    android:textSize="@dimen/login_check_fragment_large_text_size"
+                    tools:text="MedWand v8.6.5.3 : Ready" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
+
+
+</layout>

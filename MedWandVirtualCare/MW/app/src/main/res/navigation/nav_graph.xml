@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/nav_graph"
+    app:startDestination="@id/landingFragment">
+
+    <action
+        android:id="@+id/navigateToLoginFragment"
+        app:destination="@id/landingFragment"
+        app:popUpTo="@+id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/navigateToSearchFacilityFragment"
+        app:destination="@id/searchFacilityFragment"
+        app:popUpTo="@+id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/navigateToRemoteExamWelcomeScreen"
+        app:destination="@id/remoteExamWelcomeScreen"
+        app:popUpTo="@+id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/actionCameraFullScreenRecordFragment"
+        app:destination="@id/cameraFullScreenRecordFragment" />
+
+    <action android:id="@+id/actionRequireUpdateFragment"
+            app:destination="@id/requireUpdateFragment"/>
+
+    <fragment
+            android:id="@+id/requireUpdateFragment"
+            android:name="com.medwand.clientapp.ui.fragments.RequireUpdateFragment"/>
+
+    <fragment
+        android:id="@+id/selfExamFragment"
+        android:name="com.medwand.clientapp.ui.fragments.sensors.SelfExamFragment"
+        android:label="" >
+        <argument
+            android:name="animateButtons"
+            app:argType="boolean" />
+        <argument
+            android:name="patientEntry"
+            app:argType="com.medwand.clientapp.model.response.ExamRoomPatientEntryResponse"/>
+        <action
+            android:id="@+id/action_selfExamFragment_to_temperatureFragment"
+            app:destination="@id/temperatureFragment" />
+        <action
+            android:id="@+id/action_selfExamFragment_to_spo2Fragment"
+            app:destination="@id/spo2Fragment" />
+        <action
+            android:id="@+id/action_selfExamFragment_to_stethoscopeFragment"
+            app:destination="@id/stethoscopeFragment" />
+        <action
+            android:id="@+id/action_selfExamFragment_to_cameraFragment"
+            app:destination="@id/cameraFragment" />
+        <action
+            android:id="@+id/action_selfExamFragment_to_IRCameraFragment"
+            app:destination="@id/IRCameraFragment" />
+
+        <action android:id="@+id/action_selfExamFragment_to_summaryFragment"
+                app:destination="@id/summaryFragment"/>
+        <action
+            android:id="@+id/action_selfExamFragment_to_cameraFullScreenRecordFragment"
+            app:destination="@id/cameraFullScreenRecordFragment" />
+        <action
+            android:id="@+id/action_selfExamFragment_to_settingFragment"
+            app:destination="@id/settingFragment" />
+        <action
+            android:id="@+id/action_selfExamFragment_to_remoteExamFragment"
+            app:destination="@id/remoteExamFragment"
+            app:popUpTo="@+id/selfExamFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/temperatureFragment"
+        android:name="com.medwand.clientapp.ui.fragments.sensors.ThermometerFragment"
+        android:label="@string/temperature_title" >
+        <action
+            android:id="@+id/action_temperatureFragment_to_tutorialBaseFragment"
+            app:destination="@id/tutorialBaseFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/spo2Fragment"
+        android:name="com.medwand.clientapp.ui.fragments.sensors.Spo2Fragment"
+        android:label="@string/spo2_title" />
+    <fragment
+        android:id="@+id/tutorialBaseFragment"
+        android:name="com.medwand.clientapp.ui.fragments.tutorial.TutorialBaseFragment"
+        android:label="@string/tutorial" />
+    <fragment
+        android:id="@+id/landingFragment"
+        android:name="com.medwand.clientapp.ui.fragments.LandingFragment"
+        android:label="" >
+        <action
+            android:id="@+id/action_landingFragment_to_selfExamFragment"
+            app:destination="@id/selfExamFragment" />
+        <action
+            android:id="@+id/action_landingFragment_to_settingFragment"
+            app:destination="@id/settingFragment" />
+        <action
+            android:id="@+id/action_landingFragment_to_remoteExamFragment"
+            app:destination="@id/remoteExamFragment" />
+        <action
+            android:id="@+id/action_landingFragment_to_remoteExamWelcomeScreen"
+            app:destination="@id/remoteExamWelcomeScreen" />
+        <argument
+            android:name="deepLinkToken"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_landingFragment_to_searchFacilityFragment"
+            app:destination="@id/searchFacilityFragment" />
+        <action
+            android:id="@+id/landing_fragment_to_self"
+            app:destination="@id/landingFragment"/>
+        <action
+                android:id="@+id/action_landing_to_offline_terms"
+                app:destination="@id/offlineTermsFragment"/>
+    </fragment>
+    <fragment
+            android:id="@+id/offlineTermsFragment"
+            android:name="com.medwand.clientapp.ui.fragments.offlinemode.OfflineTermsFragment">
+        <action
+                android:id="@+id/action_offline_terms_to_landing"
+                app:destination="@id/landingFragment"/>
+        <action
+                android:id="@+id/action_offline_terms_to_offline_exam_info"
+                app:destination="@id/offlineExamInfoFragment"/>
+    </fragment>
+    <fragment
+            android:id="@+id/offlineExamInfoFragment"
+            android:name="com.medwand.clientapp.ui.fragments.offlinemode.OfflineExamInfoFragment">
+        <action
+                android:id="@+id/action_offline_exam_info_to_self_exam"
+                app:destination="@id/selfExamFragment"/>
+
+    </fragment>
+    <fragment
+        android:id="@+id/stethoscopeFragment"
+        android:name="com.medwand.clientapp.ui.fragments.sensors.StethoscopeFragment"
+        android:label="@string/stethoscope_title" />
+    <fragment
+        android:id="@+id/cameraFragment"
+        android:name="com.medwand.clientapp.ui.fragments.sensors.CameraFragment"
+        android:label="@string/camera" />
+    <fragment
+        android:id="@+id/IRCameraFragment"
+        android:name="com.medwand.clientapp.ui.fragments.sensors.IRCameraFragment"
+        android:label="" />
+    <fragment
+        android:id="@+id/summaryFragment"
+        android:name="com.medwand.clientapp.ui.fragments.summary.SummaryFragment"
+        android:label=" " >
+        <action
+                android:id="@+id/action_summary_to_session_completed"
+                app:destination="@id/remoteSessionCompletedFragment"/>
+        <action
+                android:id="@+id/action_summary_to_camera_fullscreen"
+                app:destination="@id/cameraFullScreenRecordFragment" />
+        <action
+                android:id="@+id/action_summary_to_qtMedical_fullscreen"
+                app:destination="@id/qtMedicalFullScreenRecordFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/cameraFullScreenRecordFragment"
+        android:name="com.medwand.clientapp.ui.fragments.summary.CameraFullScreenRecordFragment"
+        android:label="Camera" >
+        <argument
+            android:name="imagePath"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/settingFragment"
+        android:name="com.medwand.clientapp.ui.fragments.settings.SettingFragment"
+        android:label="SettingFragment" >
+        <argument
+            android:name="showButtons"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_settingFragment_to_settingHelpSystemFragment"
+            app:destination="@id/settingHelpSystemFragment" />
+        <action
+            android:id="@+id/action_settingFragment_to_settingAudioVideoFragment"
+            app:destination="@id/settingAudioVideoFragment" />
+        <action
+            android:id="@+id/action_settingFragment_to_settingTaskBarFragment"
+            app:destination="@id/settingTaskBarFragment" />
+        <action
+            android:id="@+id/action_settingFragment_to_settingUnitScaleFragment"
+            app:destination="@id/settingUnitScaleFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/remoteExamFragment"
+        android:name="com.medwand.clientapp.ui.fragments.remoteexam.ContainerRemoteExamFragment"
+        android:label="RemoteExamFragment" >
+        <argument
+            android:name="patientEntry"
+            app:argType="com.medwand.clientapp.model.response.ExamRoomPatientEntryResponse" />
+        <action
+            android:id="@+id/action_remoteExamFragment_to_remoteSessionCompletedFragment"
+            app:destination="@id/remoteSessionCompletedFragment"
+            app:popUpTo="@+id/remoteExamFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+    <fragment
+        android:id="@+id/remoteExamWelcomeScreen"
+        android:name="com.medwand.clientapp.ui.fragments.remoteexam.RemoteExamWelcomeScreen"
+        android:label="RemoteExamWelcomeScreen" >
+        <argument
+            android:name="token"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_remoteExamWelcomeScreen_to_remoteExamPermissionFragment"
+            app:destination="@id/remoteExamPermissionFragment" />
+        <action
+            android:id="@+id/action_welcome_screen_to_self"
+            app:destination="@id/remoteExamWelcomeScreen" />
+    </fragment>
+    <fragment
+        android:id="@+id/remoteSessionCompletedFragment"
+        android:name="com.medwand.clientapp.ui.fragments.remoteexam.RemoteSessionCompletedFragment"
+        android:label="RemoteSessionCompletedFragment" >
+        <action
+            android:id="@+id/action_remoteSessionCompletedFragment_to_loginFragment"
+            app:destination="@id/landingFragment"
+            app:popUpTo="@+id/remoteSessionCompletedFragment"
+            app:popUpToInclusive="true"/>
+        <action
+            android:id="@+id/action_remoteSessionCompletedFragment_to_selectPatientFragment"
+            app:destination="@id/selectPatientFragment"
+            app:popUpTo="@+id/remoteSessionCompletedFragment"
+            app:popUpToInclusive="true" />
+        <action
+                android:id="@+id/action_remoteSessionCompleted_to_offlineExamInfo"
+                app:destination="@id/offlineExamInfoFragment"
+                app:popUpTo="@+id/remoteSessionCompletedFragment"
+                app:popUpToInclusive="true"/>
+    </fragment>
+    <fragment
+        android:id="@+id/remoteExamPermissionFragment"
+        android:name="com.medwand.clientapp.ui.fragments.remoteexam.RemoteExamPermissionFragment"
+        android:label="RemoteExamPermissionFragment" >
+        <argument
+            android:name="patientEntry"
+            app:argType="com.medwand.clientapp.model.response.ExamRoomPatientEntryResponse" />
+        <action
+            android:id="@+id/action_remoteExamPermissionFragment_to_remoteExamFragment"
+            app:destination="@id/remoteExamFragment"
+            app:popUpTo="@+id/remoteExamPermissionFragment"
+            app:popUpToInclusive="true"
+            app:launchSingleTop="true"/>
+        <action
+            android:id="@+id/action_remoteExamPermissionFragment_to_selfExamFragment"
+            app:destination="@id/selfExamFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/searchFacilityFragment"
+        android:name="com.medwand.clientapp.ui.fragments.pcc.SearchFacilityFragment"
+        android:label="SearchFacilityFragment" >
+        <action
+            android:id="@+id/action_searchFacilityFragment_to_selectPatientFragment2"
+            app:destination="@id/selectPatientFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/selectPatientFragment"
+        android:name="com.medwand.clientapp.ui.fragments.pcc.SelectPatientFragment"
+        android:label="SelectPatientFragment" >
+        <action
+            android:id="@+id/action_selectPatientFragment_to_selfExamFragment"
+            app:destination="@id/selfExamFragment" />
+        <action
+            android:id="@+id/action_selectPatientFragment_to_remoteExamWelcomeScreen"
+            app:destination="@id/remoteExamWelcomeScreen" />
+        <action
+            android:id="@+id/action_selectPatientFragment_to_searchFacilityFragment"
+            app:popUpTo="@+id/selectPatientFragment"
+            app:popUpToInclusive="true"
+            app:destination="@id/searchFacilityFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/settingHelpSystemFragment"
+        android:name="com.medwand.clientapp.ui.fragments.settings.SettingHelpSystemFragment"
+        android:label="SettingHelpSystemFragment" />
+    <fragment
+        android:id="@+id/settingAudioVideoFragment"
+        android:name="com.medwand.clientapp.ui.fragments.settings.SettingAudioVideoFragment"
+        android:label="SettingAudioVideoFragment" />
+    <fragment
+        android:id="@+id/settingTaskBarFragment"
+        android:name="com.medwand.clientapp.ui.fragments.settings.SettingTaskBarFragment"
+        android:label="SettingTaskBarFragment" />
+    <fragment
+        android:id="@+id/settingUnitScaleFragment"
+        android:name="com.medwand.clientapp.ui.fragments.settings.SettingUnitScaleFragment"
+        android:label="SettingUnitScaleFragment" />
+    <fragment
+        android:id="@+id/qtMedicalFullScreenRecordFragment"
+        android:name="com.medwand.clientapp.ui.fragments.summary.QtMedicalFullScreenRecordFragment"
+        android:label="QtMedicalFullScreenRecordFragment" >
+        <argument
+            android:name="pdfPath"
+            app:argType="string" />
+    </fragment>
+</navigation>

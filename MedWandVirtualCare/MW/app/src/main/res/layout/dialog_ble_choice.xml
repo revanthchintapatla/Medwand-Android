@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data>
+        <import type="android.view.View"/>
+        <variable
+            name="device1Name"
+            type="String" />
+        <variable
+            name="device1Info"
+            type="String" />
+        <variable
+            name="device2Name"
+            type="String" />
+        <variable
+            name="device2Info"
+            type="String" />
+    </data>
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="@dimen/generic_margin"
+        app:cardCornerRadius="10dp"
+        app:cardBackgroundColor="@color/white">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_margin="@dimen/generic_margin"
+            android:background="@color/white">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/title_bar_height"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center_vertical"
+                    android:src="@drawable/app_icon"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/select_your_device"
+                    android:layout_marginStart="@dimen/generic_margin"
+                    android:textSize="@dimen/generic_dialog_title_text_size"
+                    android:textColor="@color/mw_light_gray_4"
+                    android:layout_gravity="center_vertical"/>
+            </LinearLayout>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_marginTop="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:orientation="vertical">
+
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardViewStartManually"
+                    android:visibility="visible"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp"
+                    android:elevation="3dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="5dp" >
+
+                    <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp">
+                            <ImageView
+                                android:id="@+id/imageViewManualEntry"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_margin="@dimen/generic_margin"
+                                android:src="@drawable/ic_camera_normal"
+                                android:tint="@color/mw_gray_w"
+                                android:layout_gravity="center"
+                                android:scaleType="centerCrop"/>
+
+                            <TextView
+                                android:layout_gravity="center"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:text="@string/enter_data_manually"
+                                android:textColor="@color/mw_dark_gray"
+                                android:textSize="@dimen/generic_text_size"
+                                android:textStyle="bold"/>
+
+                            <Button
+                                android:id="@+id/buttonStartManually"
+                                android:layout_width="80dp"
+                                android:layout_height="35dp"
+                                android:text="@string/start_txt"
+                                android:textSize="@dimen/generic_button_text_size"
+                                android:textAllCaps="false"
+                                android:textColor="@android:color/white"
+                                android:background="@drawable/square_button_green"
+                                />
+                        </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardViewStartDevice1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp"
+                    android:elevation="3dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="5dp" >
+
+                    <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp">
+                            <ImageView
+                                android:id="@+id/imageViewDevice"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_margin="@dimen/generic_margin"
+                                android:src="@drawable/ic_camera_normal"
+                                android:tint="@color/mw_gray_w"
+                                android:layout_gravity="center"
+                                android:scaleType="centerCrop"/>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_gravity="start"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@{device1Name}"
+                                    tools:text="Device Name"
+                                    android:textColor="@color/mw_dark_gray"
+                                    android:textSize="@dimen/generic_text_size"
+                                    android:textStyle="bold"/>
+                                <TextView
+                                    android:layout_gravity="start"
+                                    android:gravity="start"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@{device1Info}"
+                                    tools:text="Technical info"
+                                    android:textColor="@color/BLACK"
+                                    android:textSize="@dimen/ble_choice_dialog_text_size"/>
+                            </LinearLayout>
+
+                            <Button
+                                android:id="@+id/buttonStartDevice"
+                                android:layout_width="80dp"
+                                android:layout_height="35dp"
+                                android:text="@string/start_txt"
+                                android:textSize="@dimen/generic_button_text_size"
+                                android:textAllCaps="false"
+                                android:textColor="@android:color/white"
+                                android:background="@drawable/square_button_green"
+                                />
+                        </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardViewStartDevice2"
+                    android:visibility="@{device2Name != null ? View.VISIBLE : View.GONE}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp"
+                    android:elevation="3dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="5dp" >
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp">
+                        <ImageView
+                            android:id="@+id/imageViewDevice2"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_margin="@dimen/generic_margin"
+                            android:src="@drawable/ic_camera_normal"
+                            android:tint="@color/mw_gray_w"
+                            android:layout_gravity="center"
+                            android:scaleType="centerCrop"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_gravity="start"
+                                android:gravity="start"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@{device2Name}"
+                                tools:text="Device Name"
+                                android:textColor="@color/mw_dark_gray"
+                                android:textSize="@dimen/generic_text_size"
+                                android:textStyle="bold"/>
+                            <TextView
+                                android:layout_gravity="start"
+                                android:gravity="start"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@{device2Info}"
+                                tools:text="Technical info"
+                                android:textColor="@color/BLACK"
+                                android:textSize="@dimen/ble_choice_dialog_text_size"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <LinearLayout
+                android:layout_marginTop="40dp"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dialog_button_height"
+                android:orientation="horizontal"
+                android:gravity="center">
+                <Button
+                    android:id="@+id/buttonClose"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="35dp"
+                    android:text="@string/close_txt"
+                    android:textSize="@dimen/generic_button_text_size"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/square_button_red"
+                    />
+            </LinearLayout>
+
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</layout>

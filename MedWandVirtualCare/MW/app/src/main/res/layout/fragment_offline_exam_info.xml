@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/generic_margin">
+
+        <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginBottom="@dimen/generic_margin"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/buttonStartExam"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                <include
+                        android:id="@+id/layoutLocationId"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        layout="@layout/layout_offline_mode_info_field"/>
+                <include
+                        android:id="@+id/layoutPatientId"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        layout="@layout/layout_offline_mode_info_field"
+                        android:layout_marginTop="@dimen/generic_margin"/>
+                <include
+                        android:id="@+id/layoutPatientNumber"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        layout="@layout/layout_offline_mode_info_field"
+                        android:layout_marginTop="@dimen/generic_margin"/>
+                <include
+                        android:id="@+id/layoutClinicianName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        layout="@layout/layout_offline_mode_info_field"
+                        android:layout_marginTop="@dimen/generic_margin"/>
+
+                <include
+                        android:id="@+id/layoutMedicalOfficer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        layout="@layout/layout_offline_mode_info_field"
+                        android:layout_marginTop="@dimen/generic_margin"/>
+
+                <include
+                        android:id="@+id/layoutDob"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        layout="@layout/layout_offline_mode_info_field"
+                        android:layout_marginTop="@dimen/generic_margin"/>
+                <include
+                        android:id="@+id/layoutSex"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        layout="@layout/layout_select_sex"
+                        android:layout_marginTop="@dimen/generic_margin"/>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+        <Button
+                android:id="@+id/buttonExit"
+                android:layout_width="0dp"
+                android:layout_height="35dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/square_button_red"
+                android:text="@string/exit"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/buttonStartExam"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+        <Button
+                android:id="@+id/buttonStartExam"
+                android:layout_width="0dp"
+                android:layout_height="35dp"
+                android:layout_marginStart="5dp"
+                android:background="@drawable/square_button_gray"
+                android:text="@string/start_exam"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/buttonExit"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

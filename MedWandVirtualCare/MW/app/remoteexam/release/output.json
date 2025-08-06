@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "artifactType": {
+    "type": "APK",
+    "kind": "Directory"
+  },
+  "applicationId": "com.medwand.clientapp",
+  "variantName": "remoteexamRelease",
+  "elements": [
+    {
+      "type": "SINGLE",
+      "filters": [],
+      "properties": [],
+      "versionCode": 2030275,
+      "versionName": "2030275",
+      "enabled": true,
+      "outputFile": "MedWandVirtualCare-v2.0.3.275.apk"
+    }
+  ]
+}
